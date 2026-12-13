@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lỗi Sai Thường Gặp &amp; Hỏi Đáp - Góc Ôn Luyện A00</title>
+    <meta
+      name="description"
+      content="Danh sách lỗi sai thường gặp, hỏi nhanh AI giải đáp và biểu mẫu Google Forms nhận câu hỏi thắc mắc."
+    />
+  </head>
+  <body>
+    <!-- PHẦN ĐẦU TRANG (<header>) -->
+    <header>
+      <h1>Lỗi Sai Thường Gặp &amp; Gửi Câu Hỏi Thắc Mắc</h1>
+
+      <nav aria-label="Menu chính">
+        <a href="index.html">Trang chủ</a> |
+        <a href="de-cuong.html">Đề cương</a> |
+        <a href="dang-bai.html">Dạng bài</a> |
+        <a href="de-on-tap.html">Đề ôn tập</a> |
+        <a href="loi-sai.html"><strong>Lỗi sai &amp; Hỏi đáp</strong></a>
+      </nav>
+      <hr />
+    </header>
+
+    <!-- PHẦN NỘI DUNG CHÍNH (<main>) -->
+    <main>
+      <!-- Mục 1 (<section>): Danh sách lỗi sai thường gặp và cách khắc phục -->
+      <section>
+        <h2>Các lỗi sai phổ biến &amp; Cách khắc phục</h2>
+        <ol>
+          <li>
+            <strong>Quên điều kiện của logarit (Toán):</strong><br />
+            <em>Lỗi sai:</em> Giải log<sub>2</sub>(x - 1) &lt; 3 chỉ viết x - 1 &lt; 8 mà quên điều
+            kiện x - 1 &gt; 0.<br />
+            <em>Khắc phục:</em> Luôn đặt điều kiện biểu thức dưới dấu logarit lớn hơn 0 ngay ở dòng
+            đầu tiên.
+          </li>
+          <li>
+            <strong>Quên đổi đơn vị chuẩn SI (Vật lí):</strong><br />
+            <em>Lỗi sai:</em> Giữ nguyên cm, cm<sup>2</sup> hoặc °C khi thay vào công thức tính
+            toán.<br />
+            <em>Khắc phục:</em> Khoanh tròn đơn vị trên đề và đổi về m, m<sup>2</sup>, K trước khi
+            bấm máy.
+          </li>
+          <li>
+            <strong>Nhầm hóa trị của sắt (Hóa học):</strong><br />
+            <em>Lỗi sai:</em> Cho Fe tác dụng với AgNO<sub>3</sub> dư nhưng vẫn tính theo hóa trị
+            II.<br />
+            <em>Khắc phục:</em> Đọc kỹ từ khóa "dư" để xác định đúng muối sắt(III).
+          </li>
+        </ol>
+      </section>
+
+      <hr />
+
+      <!-- Mục 2 (<section>): Hỏi nhanh AI giải đáp (gọi qua Netlify Function phía máy chủ) -->
+      <section id="hoi-nhanh-ai">
+        <h2>Hỏi nhanh AI giải đáp</h2>
+        <p>
+          Nhập bất kỳ câu hỏi nào bạn thắc mắc để AI giải đáp ngay.
+        </p>
+
+        <form id="form-hoi-ai" novalidate>
+          <fieldset>
+            <legend>Đặt câu hỏi bất kỳ cho AI giải đáp</legend>
+
+            <p>
+              <label for="ai-cau-hoi">Nội dung câu hỏi thắc mắc:</label><br />
+              <textarea
+                id="ai-cau-hoi"
+                name="question"
+                rows="4"
+                cols="55"
+                placeholder="Nhập bất kỳ câu hỏi nào bạn muốn AI giải đáp..."
+                required
+              ></textarea>
+            </p>
+
+            <p>
+              <button type="submit" id="btn-hoi-ai">Hỏi AI ngay</button>
+              <button type="reset">Nhập lại</button>
+            </p>
+
+            <p id="ai-trang-thai" role="status" aria-live="polite"></p>
+          </fieldset>
+        </form>
+
+        <!-- Vùng hiển thị câu trả lời từ AI -->
+        <div id="ai-khung-tra-loi" hidden>
+          <h3>Giải đáp từ AI</h3>
+          <div id="ai-noi-dung-tra-loi"></div>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- Mục 3 (<section>): Biểu mẫu Google Forms nhận câu hỏi thắc mắc trực tiếp -->
+      <section>
+        <h2>Gửi câu hỏi thắc mắc (Google Forms)</h2>
+        <p>
+          Học sinh điền câu hỏi trực tiếp vào biểu mẫu Google Forms bên dưới hoặc
+          <a
+            id="link-google-form-truc-tiep"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSc5nH8KSm_OY2HKtHzsBJlrJ93vqCNz4RVNuu0wRHLGllhFOQ/viewform?usp=publish-editor"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            mở biểu mẫu Google Forms trong tab mới &rarr;
+          </a>
+        </p>
+
+        <p>
+          <iframe
+            id="iframe-google-form"
+            title="Biểu mẫu Google Forms nhận thắc mắc"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSc5nH8KSm_OY2HKtHzsBJlrJ93vqCNz4RVNuu0wRHLGllhFOQ/viewform?embedded=true"
+            width="100%"
+            height="640"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+          >
+            Đang tải biểu mẫu Google Forms...
+          </iframe>
+        </p>
+      </section>
+    </main>
+
+    <!-- PHẦN CHÂN TRANG (<footer>) -->
+    <footer>
+      <hr />
+      <p>Góc Ôn Luyện A00</p>
+    </footer>
+
+    <!-- JavaScript thuần gửi câu hỏi tới Netlify Function (/.netlify/functions/ask-ai) -->
+    <!-- Tuyệt đối không chứa GEMINI_API_KEY trong mã nguồn trình duyệt -->
+    <script>
+      (function () {
+        var bieuMauAi = document.getElementById('form-hoi-ai');
+        var oNhapCauHoi = document.getElementById('ai-cau-hoi');
+        var nutHoiAi = document.getElementById('btn-hoi-ai');
+        var dongTrangThai = document.getElementById('ai-trang-thai');
+        var khungTraLoi = document.getElementById('ai-khung-tra-loi');
+        var noiDungTraLoi = document.getElementById('ai-noi-dung-tra-loi');
+
+        // Hiển thị câu trả lời thành từng đoạn văn bản an toàn (không dùng innerHTML)
+        function hienThiCauTraLoi(vanBan) {
+          noiDungTraLoi.replaceChildren();
+          var cacDong = String(vanBan || '').split(/\n+/);
+          for (var i = 0; i < cacDong.length; i++) {
+            var dong = cacDong[i].trim();
+            if (!dong) continue;
+            var p = document.createElement('p');
+            p.textContent = dong;
+            noiDungTraLoi.appendChild(p);
+          }
+          khungTraLoi.hidden = false;
+        }
+
+        bieuMauAi.addEventListener('submit', async function (suKien) {
+          suKien.preventDefault();
+
+          var question = oNhapCauHoi.value.trim();
+
+          if (!question) {
+            dongTrangThai.textContent = 'Vui lòng nhập nội dung câu hỏi thắc mắc trước khi gửi.';
+            khungTraLoi.hidden = true;
+            return;
+          }
+
+          nutHoiAi.disabled = true;
+          dongTrangThai.textContent = 'Đang gửi câu hỏi tới AI, vui lòng chờ...';
+          khungTraLoi.hidden = true;
+
+          try {
+            // Gửi yêu cầu tới hàm trung gian phía máy chủ /.netlify/functions/ask-ai
+            var phanHoi = await fetch('/.netlify/functions/ask-ai', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                question: question,
+              }),
+            });
+
+            var du
