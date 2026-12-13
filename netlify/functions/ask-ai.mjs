@@ -1,9 +1,4 @@
-// Hàm trung gian chạy trên máy chủ Netlify (Netlify Function)
-// Đường dẫn gọi từ trình duyệt: /.netlify/functions/ask-ai
-// Lưu ý bảo mật: API key CHỈ đọc ở máy chủ qua biến môi trường process.env.GEMINI_API_KEY,
-// tuyệt đối không đưa API key vào file HTML hay JavaScript phía trình duyệt.
-
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
 
 const DO_DAI_CHU_DE_TOI_DA = 100;
 const DO_DAI_CAU_HOI_TOI_DA = 4000;
@@ -12,9 +7,6 @@ const HEADERS_MAC_DINH = {
   'Content-Type': 'application/json; charset=utf-8',
 };
 
-/**
- * Kiểm tra và làm sạch dữ liệu đầu vào từ trình duyệt gửi lên.
- */
 export function kiemTraDuLieuDauVao(duLieu) {
   if (!duLieu || typeof duLieu !== 'object') {
     return { hopLe: false, loi: 'Dữ liệu gửi lên không hợp lệ.' };
@@ -41,11 +33,7 @@ export function kiemTraDuLieuDauVao(duLieu) {
   return { hopLe: true, monHoc, cauHoi };
 }
 
-/**
- * Hàm xử lý chính cho Netlify Function (/.netlify/functions/ask-ai).
- */
 export async function handler(event) {
-  // 1. Chỉ chấp nhận phương thức POST
   if (event.httpMethod !== 'POST') {
     return {
       statusCode: 405,
@@ -54,7 +42,6 @@ export async function handler(event) {
     };
   }
 
-  // 2. Đọc khóa API từ biến môi trường trên máy chủ Netlify (Settings -> Environment variables)
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return {
@@ -67,7 +54,6 @@ export async function handler(event) {
     };
   }
 
-  // 3. Phân tích JSON từ thân yêu cầu (request body)
   let duLieuGuiLen;
   try {
     duLieuGuiLen = typeof event.body === 'string' ? JSON.parse(event.body) : event.body;
@@ -90,16 +76,8 @@ export async function handler(event) {
 
   const { monHoc, cauHoi } = ketQuaKiemTra;
 
-  // 4. Khởi tạo Gemini SDK ở phía máy chủ để giải đáp mọi câu hỏi của người dùng
   try {
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
+    const ai = new GoogleGenAI({ apiKey });
 
     const chiDanHeThong =
       'Bạn là trợ lý AI am hiểu sâu rộng, có thể trả lời mọi câu hỏi thuộc tất cả các lĩnh vực: ' +
@@ -109,11 +87,10 @@ export async function handler(event) {
       'Không dùng định dạng Markdown phức tạp; trình bày thành các đoạn ngắn gọn, dễ đọc.';
 
     const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
+      model: 'gemini-2.5-flash',
       contents: `Chủ đề / Môn học: ${monHoc}\nCâu hỏi của người dùng: ${cauHoi}`,
       config: {
         systemInstruction: chiDanHeThong,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       },
     });
 
@@ -128,7 +105,6 @@ export async function handler(event) {
       };
     }
 
-    // 5. Trả câu trả lời về cho trình duyệt
     return {
       statusCode: 200,
       headers: HEADERS_MAC_DINH,
@@ -143,7 +119,9 @@ export async function handler(event) {
       statusCode: 502,
       headers: HEADERS_MAC_DINH,
       body: JSON.stringify({
-        error: 'Không thể kết nối tới dịch vụ Gemini lúc này. Vui lòng thử lại sau.',
+        error:
+          'Không thể kết nối tới dịch vụ Gemini: ' +
+          (err && err.message ? err.message : 'Vui lòng thử lại sau.'),
       }),
     };
   }
