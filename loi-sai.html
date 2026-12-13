@@ -170,7 +170,12 @@
             return;
           }
 
-          nutHoiAi.disabled = true;
+          nutHoiAi.disabled = true; if (window.location.protocol === 'file:') {
+            dongTrangThai.textContent =
+              'Trang đang mở trực tiếp từ tệp cục bộ (file:///), chưa có máy chủ chạy /.netlify/functions/ask-ai. Hãy mở trên trang Netlify hoặc chạy máy chủ cục bộ.';
+            khungTraLoi.hidden = true;
+            return;
+          }
           dongTrangThai.textContent = 'Đang gửi câu hỏi tới AI, vui lòng chờ...';
           khungTraLoi.hidden = true;
 
@@ -186,4 +191,30 @@
               }),
             });
 
-            var du
+            var duLieu = await phanHoi.json();
+
+            if (!phanHoi.ok) {
+              dongTrangThai.textContent =
+                (duLieu && duLieu.error) || 'Không thể nhận câu trả lời từ AI.';
+              return;
+            }
+
+            dongTrangThai.textContent = 'Đã nhận giải đáp từ AI.';
+            hienThiCauTraLoi(duLieu.answer);
+          } catch (loi) {
+            dongTrangThai.textContent =
+              'Lỗi kết nối tới máy chủ (/.netlify/functions/ask-ai). Vui lòng thử lại.';
+          } finally {
+            nutHoiAi.disabled = false;
+          }
+        });
+
+        bieuMauAi.addEventListener('reset', function () {
+          dongTrangThai.textContent = '';
+          khungTraLoi.hidden = true;	
+          noiDungTraLoi.replaceChildren();
+        });
+      })();
+    </script>
+  </body>
+</html>
