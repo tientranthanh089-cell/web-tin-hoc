@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bảng Phân Loại Dạng Bài Tập - Góc Ôn Luyện A00</title>
+    <meta
+      name="description"
+      content="Bảng phân loại dạng bài tập Toán, Lý, Hóa lớp 12."
+    />
+  </head>
+  <body>
+    <!-- PHẦN ĐẦU TRANG (<header>) -->
+    <header>
+      <h1>Bảng Phân Loại Dạng Bài Tập Trọng Tâm</h1>
+
+      <nav aria-label="Menu chính">
+        <a href="index.html">Trang chủ</a> |
+        <a href="de-cuong.html">Đề cương</a> |
+        <a href="dang-bai.html"><strong>Dạng bài</strong></a> |
+        <a href="de-on-tap.html">Đề ôn tập</a> |
+        <a href="loi-sai.html">Lỗi sai &amp; Hỏi đáp</a>
+      </nav>
+      <hr />
+    </header>
+
+    <!-- PHẦN NỘI DUNG CHÍNH (<main>) -->
+    <main>
+      <section>
+        <h2>Chi tiết dạng bài Toán - Lý - Hóa (Tổ hợp A00)</h2>
+        <p>
+          Bảng gồm 3 cột: Tên dạng bài, Phương pháp giải nhanh và Ví dụ minh họa.
+        </p>
+
+        <!-- Bảng dữ liệu HTML5 chuẩn với thuộc tính border/cellpadding hiển thị rõ không cần CSS -->
+        <table border="1" cellpadding="8" cellspacing="0">
+          <thead>
+            <tr>
+              <th>Tên dạng bài</th>
+              <th>Phương pháp giải nhanh</th>
+              <th>Ví dụ minh họa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Toán: Tìm GTLN - GTNN trên đoạn [a; b]</strong></td>
+              <td>
+                Tính f'(x), tìm nghiệm x<sub>i</sub> thuộc (a; b). So sánh trực tiếp f(a), f(b) và
+                f(x<sub>i</sub>).
+              </td>
+              <td>
+                Tìm GTLN của y = x<sup>3</sup> - 3x + 1 trên [0; 2].<br />
+                y' = 3x<sup>2</sup> - 3 = 0 &rArr; x = 1. Tính y(0)=1, y(1)=-1, y(2)=3 &rArr;
+                <strong>GTLN = 3</strong>.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Toán: Khoảng cách điểm đến mặt phẳng</strong></td>
+              <td>
+                Thay tọa độ M(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) vào phương trình (P): Ax +
+                By + Cz + D = 0, chia cho &radic;(A<sup>2</sup> + B<sup>2</sup> + C<sup>2</sup>).
+              </td>
+              <td>
+                Từ M(1; 2; -1) đến (P): 2x - 2y + z + 5 = 0.<br />
+                d = |2 - 4 - 1 + 5| / &radic;(4 + 4 + 1) = <strong>2/3</strong>.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Vật lí: Định luật I nhiệt động lực học</strong></td>
+              <td>
+                Dùng công thức &Delta;U = A + Q. Chú ý: nhận nhiệt Q &gt; 0, nhận công A &gt; 0,
+                thực hiện công A &lt; 0.
+              </td>
+              <td>
+                Truyền nhiệt lượng 150 J, khí thực hiện công 60 J.<br />
+                &Delta;U = 150 + (-60) = <strong>90 J</strong>.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Vật lí: Bài toán phóng xạ hạt nhân</strong></td>
+              <td>
+                Số hạt còn lại: N = N<sub>0</sub> &middot; 2<sup>-t/T</sup> (đổi t và T về cùng đơn
+                vị thời gian).
+              </td>
+              <td>
+                Ban đầu có 16 g, chu kì T = 2 ngày. Sau t = 6 ngày còn:<br />
+                m = 16 &middot; 2<sup>-6/2</sup> = 16 / 8 = <strong>2 g</strong>.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Hóa học: Thủy phân ester đơn chức</strong></td>
+              <td>
+                Bảo toàn khối lượng: m<sub>ester</sub> + m<sub>NaOH</sub> = m<sub>muối</sub> +
+                m<sub>ancol</sub>.
+              </td>
+              <td>
+                Cho 8,8 g CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> (0,1 mol) tác dụng đủ NaOH:<br />
+                m(CH<sub>3</sub>COONa) = 0,1 &times; 82 = <strong>8,2 g</strong>.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Hóa học: Điện phân dung dịch CuSO<sub>4</sub></strong></td>
+              <td>
+                Tính số mol electron trao đổi: n<sub>e</sub> = (I &middot; t) / 96500, so sánh với
+                2 &middot; n(Cu<sup>2+</sup>).
+              </td>
+              <td>
+                Điện phân với I = 5 A trong 1930 s.<br />
+                n<sub>e</sub> = (5 &times; 1930) / 96500 = 0,1 mol &rArr; m(Cu) =
+                <strong>3,2 g</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- PHẦN CHÂN TRANG (<footer>) -->
+    <footer>
+      <hr />
+      <p>Góc Ôn Luyện A00</p>
+    </footer>
+  </body>
+</html>
