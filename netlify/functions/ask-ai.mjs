@@ -87,7 +87,7 @@ export async function handler(event) {
       'Không dùng định dạng Markdown phức tạp; trình bày thành các đoạn ngắn gọn, dễ đọc.';
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: `Chủ đề / Môn học: ${monHoc}\nCâu hỏi của người dùng: ${cauHoi}`,
       config: {
         systemInstruction: chiDanHeThong,
