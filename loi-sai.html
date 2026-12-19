@@ -8,7 +8,6 @@
       name="description"
       content="Danh sách lỗi sai thường gặp, hỏi nhanh AI giải đáp và biểu mẫu Google Forms nhận câu hỏi thắc mắc."
     />
-    <link rel="icon" type="image/png" href="astro-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -89,56 +88,23 @@
         margin-bottom: 24px;
         border-bottom: 1.5px solid rgba(96, 165, 250, 0.28);
       }
-      .header-top {
+      .title-row {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 18px;
+        gap: 14px;
         flex-wrap: wrap;
       }
-      .brand-group { display: flex; align-items: center; gap: 16px; }
-      .logo-orbit {
-        width: 78px;
-        height: 78px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        padding: 3px;
-        background: conic-gradient(from 40deg, var(--cyan), var(--indigo), var(--pink), var(--gold), var(--cyan));
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.42);
-      }
-      .astro-logo-img {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
+      /* CSS cho logo nhóm đặt kế bên chữ */
+      .logo-nhom {
+        width: 48px;
+        height: 48px;
         object-fit: cover;
-        display: block;
-        background: #040817;
-      }
-      .astro-logo-fallback {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #2563eb, #040817 75%);
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-weight: 800;
-        font-size: 0.85rem;
-      }
-      .club-badge {
-        display: inline-flex;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--gold);
-        background: rgba(251, 191, 36, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 3px 10px;
-        border-radius: 999px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(56, 189, 248, 0.6);
+        background: rgba(15, 23, 42, 0.8);
       }
       .site-title {
-        margin: 4px 0 2px;
+        margin: 0;
         font-size: clamp(1.35rem, 2.4vw, 1.9rem);
         font-weight: 800;
         background: linear-gradient(95deg, #ffffff 10%, #bae6fd 58%, #c4b5fd 100%);
@@ -146,20 +112,6 @@
         background-clip: text;
         color: transparent;
       }
-      .site-subtitle { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
-      .subject-pills-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-      .pill-tag {
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(15, 23, 42, 0.8);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: var(--text-soft);
-      }
-      .pill-math { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
-      .pill-physics { border-color: rgba(129, 140, 248, 0.55); color: #c7d2fe; }
-      .pill-chem { border-color: rgba(52, 211, 153, 0.55); color: #6ee7b7; }
 
       .main-nav {
         display: flex;
@@ -410,14 +362,7 @@
         gap: 14px;
         flex-wrap: wrap;
       }
-      .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; }
-      .footer-mini-logo {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1.5px solid var(--cyan);
-      }
+      .footer-brand { font-weight: 700; color: #fff; }
       .footer-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
       .footer-links a { color: var(--text-muted); text-decoration: none; }
       .footer-links a:hover { color: var(--cyan); }
@@ -433,30 +378,9 @@
   <body>
     <div class="site-frame">
       <header class="site-header">
-        <div class="header-top">
-          <div class="brand-group">
-            <div class="logo-orbit">
-              <img
-                src="astro-logo.png"
-                alt="Logo Astro High School IT Club"
-                width="72"
-                height="72"
-                class="astro-logo-img"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="astro-logo-fallback" style="display: none" aria-hidden="true">ASTRO</span>
-            </div>
-            <div>
-              <span class="club-badge">✦ Astro High School IT Club</span>
-              <h1 class="site-title">Lỗi Sai Thường Gặp &amp; Gửi Câu Hỏi Thắc Mắc</h1>
-              <p class="site-subtitle">Tổng hợp lỗi mất điểm, hỏi đáp nhanh với Astro AI &amp; Google Forms</p>
-            </div>
-          </div>
-          <div class="subject-pills-bar">
-            <span class="pill-tag pill-math">Sửa lỗi sai</span>
-            <span class="pill-tag pill-physics">Astro AI 24/7</span>
-            <span class="pill-tag pill-chem">Google Forms</span>
-          </div>
+        <div class="title-row">
+          <img src="logo-nhom.png" alt="Logo nhóm" class="logo-nhom" />
+          <h1 class="site-title">Lỗi Sai Thường Gặp &amp; Gửi Câu Hỏi Thắc Mắc</h1>
         </div>
 
         <nav class="main-nav" aria-label="Menu chính">
@@ -521,17 +445,17 @@
         <!-- Mục 2: Hỏi nhanh AI giải đáp (Logo AI nhỏ gọn) -->
         <section id="hoi-nhanh-ai" class="section-block ai-section-card">
           <div class="ai-title-row">
-            <h2 class="section-heading" style="margin-bottom: 0">Hỏi nhanh AI giải đáp</h2>
+            <h2 class="section-heading" style="margin-bottom: 0">AI Gemini 3.5 Flash Lite</h2>
 
             <!-- Logo AI nhỏ gọn (24x24px) -->
-            <span class="ai-logo-mini" title="Astro AI">
+            <span class="ai-logo-mini" title="AI">
               <svg
                 width="24"
                 height="24"
                 viewBox="0 0 120 120"
                 xmlns="http://www.w3.org/2000/svg"
                 role="img"
-                aria-label="Logo Astro AI"
+                aria-label="Logo AI"
               >
                 <circle cx="60" cy="60" r="55" fill="#071130" stroke="#38bdf8" stroke-width="5" />
                 <line x1="60" y1="18" x2="60" y2="33" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" />
@@ -634,15 +558,7 @@
       <footer class="site-footer">
         <div class="footer-inner">
           <div class="footer-brand">
-            <img
-              src="astro-logo.png"
-              alt="Astro Club"
-              width="30"
-              height="30"
-              class="footer-mini-logo"
-              onerror="this.style.display='none';"
-            />
-            <span>Góc Ôn Luyện A00 • Astro High School IT Club</span>
+            <span>Góc Ôn Luyện A00</span>
           </div>
           <nav class="footer-links" aria-label="Liên kết nhanh chân trang">
             <a href="index.html">Trang chủ</a>
