@@ -1,632 +1,345 @@
 <!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lỗi Sai Thường Gặp &amp; Hỏi Đáp - Góc Ôn Luyện A00</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg-deep: #040817;
-        --bg-card: rgba(15, 25, 56, 0.84);
-        --bg-elevated: rgba(23, 36, 78, 0.78);
-        --text-main: #f8fafc;
-        --text-soft: #cbd5e1;
-        --text-muted: #94a3b8;
-        --cyan: #38bdf8;
-        --blue: #60a5fa;
-        --indigo: #818cf8;
-        --pink: #f472b6;
-        --gold: #fbbf24;
-        --emerald: #34d399;
-      }
-      *, *::before, *::after { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        padding: 24px 16px;
-        font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-        color: var(--text-main);
-        line-height: 1.65;
-        background-color: var(--bg-deep);
-        background-image:
-          radial-gradient(circle at 10% 12%, rgba(56, 189, 248, 0.24) 0%, transparent 38%),
-          radial-gradient(circle at 90% 16%, rgba(168, 85, 247, 0.22) 0%, transparent 40%),
-          radial-gradient(circle at 82% 88%, rgba(59, 130, 246, 0.2) 0%, transparent 42%),
-          radial-gradient(circle at 14% 85%, rgba(251, 191, 36, 0.12) 0%, transparent 36%),
-          linear-gradient(160deg, #040817 0%, #0b1433 52%, #050a1e 100%);
-        overflow-x: hidden;
-      }
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        pointer-events: none;
-        background-image:
-          radial-gradient(1.6px 1.6px at 7% 14%, #fff 50%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 20% 42%, #7dd3fc 50%, transparent 100%),
-          radial-gradient(2px 2px at 92% 18%, #fde047 50%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 84% 66%, #f9a8d4 50%, transparent 100%),
-          linear-gradient(rgba(96, 165, 250, 0.06) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
-      }
-      .site-frame {
-        max-width: 1140px;
-        margin: 0 auto;
-        padding: 26px 28px;
-        border-radius: 26px;
-        border: 3px solid transparent;
-        background:
-          linear-gradient(180deg, rgba(11, 19, 48, 0.94) 0%, rgba(7, 12, 34, 0.97) 100%) padding-box,
-          linear-gradient(135deg, #38bdf8 0%, #818cf8 35%, #f472b6 70%, #fbbf24 100%) border-box;
-        box-shadow: 0 0 40px rgba(56, 189, 248, 0.25), 0 24px 65px rgba(2, 6, 23, 0.9);
-        position: relative;
-      }
-      .site-frame::before, .site-frame::after {
-        content: '✦';
-        position: absolute;
-        top: 12px;
-        font-size: 1rem;
-        pointer-events: none;
-      }
-      .site-frame::before { left: 16px; color: var(--gold); }
-      .site-frame::after { right: 16px; color: var(--cyan); }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lỗi Sai Thường Gặp & Hỏi Đáp</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #0b132b;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
 
-      .site-header {
-        padding-bottom: 20px;
-        margin-bottom: 24px;
-        border-bottom: 1.5px solid rgba(96, 165, 250, 0.28);
-      }
-      .title-row {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        flex-wrap: wrap;
-      }
-      /* Chinh width va height de logo to nho theo y */
-      .logo-nhom {
-        width: 80px;
-        height: 80px;
-        object-fit: cover;
-        border-radius: 18px;
-        border: 2px solid rgba(56, 189, 248, 0.7);
-        background: rgba(15, 23, 42, 0.8);
-      }
-      .site-title {
-        margin: 0;
-        font-size: clamp(1.4rem, 2.5vw, 2rem);
-        font-weight: 800;
-        background: linear-gradient(95deg, #ffffff 10%, #bae6fd 58%, #c4b5fd 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
+    .khung-web {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: #1c2541;
+      border: 2px solid #3a506b;
+      border-radius: 16px;
+      padding: 24px;
+    }
 
-      .main-nav {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-top: 18px;
-        padding: 8px;
-        background: rgba(5, 10, 28, 0.78);
-        border: 1px solid rgba(96, 165, 250, 0.28);
-        border-radius: 15px;
-      }
-      .nav-link {
-        text-decoration: none;
-        color: var(--text-soft);
-        font-size: 0.92rem;
-        font-weight: 600;
-        padding: 8px 15px;
-        border-radius: 10px;
-        border: 1px solid transparent;
-        transition: 0.2s ease;
-      }
-      .nav-link:hover {
-        color: #fff;
-        background: rgba(56, 189, 248, 0.14);
-        border-color: rgba(56, 189, 248, 0.4);
-      }
-      .nav-link.active {
-        color: #031126;
-        font-weight: 700;
-        background: linear-gradient(135deg, #7dd3fc, #60a5fa 60%, #a78bfa);
-        box-shadow: 0 5px 16px rgba(56, 189, 248, 0.35);
-      }
+    .dau-trang {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #3a506b;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
 
-      main { display: flex; flex-direction: column; gap: 24px; }
-      .section-block {
-        background: var(--bg-card);
-        border: 1.5px solid rgba(96, 165, 250, 0.32);
-        border-radius: 18px;
-        padding: 22px 24px;
-        box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
-      }
-      .section-heading {
-        margin: 0 0 14px;
-        font-size: 1.28rem;
-        font-weight: 700;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .section-heading::before {
-        content: '';
-        width: 5px;
-        height: 22px;
-        border-radius: 99px;
-        background: linear-gradient(180deg, var(--cyan), var(--pink));
-        flex-shrink: 0;
-      }
+    .logo-nhom {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #5bc0be;
+    }
 
-      .cards-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .mistake-card {
-        background: var(--bg-elevated);
-        border: 1.5px solid rgba(96, 165, 250, 0.3);
-        border-top: 4px solid var(--cyan);
-        border-radius: 14px;
-        padding: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .mistake-card.card-ly { border-top-color: var(--indigo); }
-      .mistake-card.card-hoa { border-top-color: var(--emerald); }
-      .mistake-card h3 { margin: 0; font-size: 1.02rem; color: #fff; }
-      .subject-chip {
-        display: inline-block;
-        width: fit-content;
-        font-size: 0.73rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        padding: 2px 8px;
-        border-radius: 6px;
-      }
-      .chip-math { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-      .chip-physics { background: rgba(129, 140, 248, 0.22); color: #c7d2fe; }
-      .chip-chem { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
-      .mistake-wrong {
-        padding: 10px 12px;
-        border-radius: 9px;
-        font-size: 0.89rem;
-        color: #fecdd3;
-        background: rgba(251, 113, 133, 0.12);
-        border: 1px solid rgba(251, 113, 133, 0.36);
-      }
-      .mistake-fix {
-        padding: 10px 12px;
-        border-radius: 9px;
-        font-size: 0.89rem;
-        color: #d1fae5;
-        background: rgba(52, 211, 153, 0.12);
-        border: 1px solid rgba(52, 211, 153, 0.36);
-      }
+    .tieu-de-chinh {
+      margin: 0;
+      font-size: 26px;
+    }
 
-      .ai-section-card {
-        border: 2.5px solid transparent;
-        background:
-          linear-gradient(145deg, rgba(14, 25, 62, 0.96), rgba(8, 15, 38, 0.97)) padding-box,
-          linear-gradient(135deg, #38bdf8, #a855f7, #fbbf24) border-box;
-        box-shadow: 0 0 32px rgba(56, 189, 248, 0.18);
-      }
-      .ai-title-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 14px;
-      }
-      .ai-logo-mini {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 24px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65));
-      }
-      .ai-status-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #6ee7b7;
-        background: rgba(16, 185, 129, 0.14);
-        border: 1px solid rgba(52, 211, 153, 0.45);
-        padding: 3px 10px;
-        border-radius: 999px;
-      }
-      .ai-status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--emerald);
-        box-shadow: 0 0 8px var(--emerald);
-      }
+    .thanh-menu {
+      margin-bottom: 24px;
+    }
 
-      .ai-fieldset {
-        border: 1.5px solid rgba(56, 189, 248, 0.35);
-        border-radius: 13px;
-        padding: 16px 18px;
-        margin: 0;
-        background: rgba(5, 10, 28, 0.65);
+    .thanh-menu a {
+      display: inline-block;
+      color: #e2e8f0;
+      text-decoration: none;
+      background-color: #273459;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-right: 8px;
+      margin-bottom: 6px;
+    }
+
+    .thanh-menu a.dang-chon {
+      background-color: #5bc0be;
+      color: #0b132b;
+      font-weight: bold;
+    }
+
+    .muc {
+      background-color: #141c33;
+      border: 1px solid #3a506b;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .muc h2 {
+      margin-top: 0;
+      color: #7dd3fc;
+      font-size: 20px;
+    }
+
+    .danh-sach-loi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .the-loi {
+      background-color: #1f2a48;
+      border: 1px solid #3a506b;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .the-loi h3 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .o-sai {
+      background-color: #3b1924;
+      border-left: 4px solid #fb7185;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .o-sua {
+      background-color: #13312b;
+      border-left: 4px solid #34d399;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #5bc0be;
+      background-color: #0b132b;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .nut-gui {
+      background-color: #5bc0be;
+      color: #0b132b;
+    }
+
+    .nut-xoa {
+      background-color: #3a506b;
+      color: #ffffff;
+    }
+
+    #trang-thai-ai {
+      margin-top: 10px;
+      color: #fde047;
+      font-size: 14px;
+    }
+
+    #khung-tra-loi {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background-color: #0b132b;
+      border: 1px solid #5bc0be;
+      border-radius: 10px;
+    }
+
+    .khung-form {
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .chan-trang {
+      border-top: 1px solid #3a506b;
+      padding-top: 16px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .chan-trang a {
+      color: #93c5fd;
+      text-decoration: none;
+      margin-right: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .danh-sach-loi {
+        grid-template-columns: 1fr;
       }
-      .ai-fieldset legend {
-        padding: 0 10px;
-        font-weight: 700;
-        color: var(--cyan);
-        font-size: 0.94rem;
-      }
-      .ai-label {
-        display: block;
-        margin-bottom: 6px;
-        font-weight: 600;
-        color: var(--text-main);
-      }
-      .ai-textarea {
-        display: block;
-        width: 100%;
-        min-height: 105px;
-        padding: 12px 14px;
-        border-radius: 10px;
-        border: 1.5px solid rgba(96, 165, 250, 0.4);
-        background: rgba(9, 16, 40, 0.92);
-        color: var(--text-main);
-        font-family: inherit;
-        font-size: 0.95rem;
-        resize: vertical;
-      }
-      .ai-textarea:focus {
-        outline: none;
-        border-color: var(--cyan);
-        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
-      }
-      .ai-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 4px; }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 18px;
-        border-radius: 10px;
-        font-size: 0.92rem;
-        font-weight: 700;
-        font-family: inherit;
-        cursor: pointer;
-        border: 1px solid transparent;
-      }
-      .btn-primary {
-        background: linear-gradient(135deg, #38bdf8, #3b82f6 55%, #8b5cf6);
-        color: #031126;
-      }
-      .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
-      .btn-secondary {
-        background: rgba(27, 42, 86, 0.85);
-        color: #fff;
-        border-color: rgba(96, 165, 250, 0.45);
-      }
-      .btn-secondary:hover { border-color: var(--cyan); }
-      .ai-status-msg { margin: 8px 0 0; font-size: 0.9rem; color: var(--gold); min-height: 1.3em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="khung-web">
+    <header class="dau-trang">
+      <img src="logo-nhom.png" alt="Logo nhóm" class="logo-nhom">
+      <h1 class="tieu-de-chinh">Lỗi Sai Thường Gặp & Gửi Câu Hỏi Thắc Mắc</h1>
+    </header>
 
-      .ai-answer-box {
-        margin-top: 16px;
-        padding: 16px 18px;
-        border-radius: 12px;
-        background: rgba(7, 15, 38, 0.92);
-        border: 1.5px solid rgba(56, 189, 248, 0.5);
-      }
-      .ai-answer-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .ai-answer-body { flex: 1; min-width: 0; }
-      .ai-answer-body h3 { margin: 0 0 8px; font-size: 1rem; color: var(--cyan); }
-      .ai-answer-content p { margin: 0 0 8px; color: var(--text-main); }
-      .ai-answer-content p:last-child { margin-bottom: 0; }
+    <nav class="thanh-menu">
+      <a href="index.html">Trang chủ</a>
+      <a href="de-cuong.html">Đề cương</a>
+      <a href="dang-bai.html">Dạng bài</a>
+      <a href="de-on-tap.html">Đề ôn tập</a>
+      <a href="loi-sai.html" class="dang-chon">Lỗi sai & Hỏi đáp</a>
+    </nav>
 
-      .form-embed-wrap {
-        border-radius: 14px;
-        overflow: hidden;
-        border: 2px solid rgba(96, 165, 250, 0.45);
-        background: #ffffff;
-      }
-      .form-embed-wrap iframe { display: block; }
-
-      .site-footer {
-        margin-top: 24px;
-        padding-top: 18px;
-        border-top: 1px solid rgba(96, 165, 250, 0.28);
-      }
-      .footer-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-      .footer-brand { font-weight: 700; color: #fff; }
-      .footer-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
-      .footer-links a { color: var(--text-muted); text-decoration: none; }
-      .footer-links a:hover { color: var(--cyan); }
-
-      @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
-      @media (max-width: 660px) {
-        body { padding: 10px 8px; }
-        .site-frame { padding: 16px 14px; border-radius: 18px; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="site-frame">
-      <header class="site-header">
-        <div class="title-row">
-          <img src="logo-nhom.png" alt="Logo nhom" class="logo-nhom" />
-          <h1 class="site-title">Lỗi Sai Thường Gặp &amp; Gửi Câu Hỏi Thắc Mắc</h1>
-        </div>
-
-        <nav class="main-nav" aria-label="Menu chính">
-          <a class="nav-link" href="index.html">Trang chủ</a>
-          <a class="nav-link" href="de-cuong.html">Đề cương</a>
-          <a class="nav-link" href="dang-bai.html">Dạng bài</a>
-          <a class="nav-link" href="de-on-tap.html">Đề ôn tập</a>
-          <a class="nav-link active" href="loi-sai.html" aria-current="page">
-            Lỗi sai &amp; Hỏi đáp
-          </a>
-        </nav>
-      </header>
-
-      <main>
-        <section class="section-block">
-          <h2 class="section-heading">Các lỗi sai phổ biến &amp; Cách khắc phục</h2>
-
-          <ol class="cards-grid grid-3">
-            <li class="mistake-card">
-              <span class="subject-chip chip-math">Toán học</span>
-              <h3>1. Quên điều kiện của logarit</h3>
-              <div class="mistake-wrong">
-                <strong>Lỗi sai:</strong> Giải log<sub>2</sub>(x - 1) &lt; 3 chỉ viết x - 1 &lt; 8
-                mà quên điều kiện x - 1 &gt; 0.
-              </div>
-              <div class="mistake-fix">
-                <strong>Khắc phục:</strong> Luôn đặt điều kiện biểu thức dưới dấu logarit lớn hơn 0
-                ngay ở dòng đầu tiên.
-              </div>
-            </li>
-
-            <li class="mistake-card card-ly">
-              <span class="subject-chip chip-physics">Vật lí</span>
-              <h3>2. Quên đổi đơn vị chuẩn SI</h3>
-              <div class="mistake-wrong">
-                <strong>Lỗi sai:</strong> Giữ nguyên cm, cm<sup>2</sup> hoặc °C khi thay vào công
-                thức tính toán.
-              </div>
-              <div class="mistake-fix">
-                <strong>Khắc phục:</strong> Khoanh tròn đơn vị trên đề và đổi về m, m<sup>2</sup>, K
-                trước khi bấm máy.
-              </div>
-            </li>
-
-            <li class="mistake-card card-hoa">
-              <span class="subject-chip chip-chem">Hóa học</span>
-              <h3>3. Nhầm hóa trị của sắt</h3>
-              <div class="mistake-wrong">
-                <strong>Lỗi sai:</strong> Cho Fe tác dụng với AgNO<sub>3</sub> dư nhưng vẫn tính
-                theo hóa trị II.
-              </div>
-              <div class="mistake-fix">
-                <strong>Khắc phục:</strong> Đọc kỹ từ khóa "dư" để xác định đúng muối sắt(III).
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section id="hoi-nhanh-ai" class="section-block ai-section-card">
-          <div class="ai-title-row">
-            <h2 class="section-heading" style="margin-bottom: 0">Hỏi nhanh AI giải đáp</h2>
-
-            <span class="ai-logo-mini" title="AI">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 120 120"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="Logo AI"
-              >
-                <circle cx="60" cy="60" r="55" fill="#071130" stroke="#38bdf8" stroke-width="5" />
-                <line x1="60" y1="18" x2="60" y2="33" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" />
-                <circle cx="60" cy="14" r="6" fill="#fbbf24" />
-                <rect x="20" y="48" width="10" height="24" rx="5" fill="#38bdf8" />
-                <rect x="90" y="48" width="10" height="24" rx="5" fill="#38bdf8" />
-                <rect x="29" y="33" width="62" height="52" rx="20" fill="#f8fafc" />
-                <rect x="38" y="43" width="44" height="30" rx="11" fill="#071029" />
-                <circle cx="50" cy="56" r="5" fill="#38bdf8" />
-                <circle cx="70" cy="56" r="5" fill="#38bdf8" />
-                <path d="M53 65 Q60 70 67 65" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" />
-                <rect x="44" y="88" width="32" height="15" rx="7.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
-                <text x="60" y="99.5" text-anchor="middle" fill="#fff" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800">AI</text>
-              </svg>
-            </span>
-
-            <span class="ai-status-pill">
-              <span class="ai-status-dot" aria-hidden="true"></span>
-              Sẵn sàng giải đáp
-            </span>
-          </div>
-
-          <form id="form-hoi-ai" novalidate>
-            <fieldset class="ai-fieldset">
-              <legend>Đặt câu hỏi cho AI giải đáp</legend>
-
-              <label class="ai-label" for="ai-cau-hoi">Nội dung câu hỏi:</label>
-              <textarea
-                id="ai-cau-hoi"
-                name="question"
-                class="ai-textarea"
-                rows="4"
-                cols="55"
-                placeholder="Nhập câu hỏi bạn muốn AI giải đáp..."
-                required
-              ></textarea>
-
-              <div class="ai-actions">
-                <button type="submit" id="btn-hoi-ai" class="btn btn-primary">
-                  Hỏi AI ngay &rarr;
-                </button>
-                <button type="reset" class="btn btn-secondary">Nhập lại</button>
-              </div>
-
-              <p id="ai-trang-thai" class="ai-status-msg" role="status" aria-live="polite"></p>
-            </fieldset>
-          </form>
-
-          <div id="ai-khung-tra-loi" class="ai-answer-box" hidden>
-            <div class="ai-answer-row">
-              <span class="ai-logo-mini" style="margin-top: 2px" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="60" cy="60" r="55" fill="#071130" stroke="#38bdf8" stroke-width="5" />
-                  <line x1="60" y1="18" x2="60" y2="33" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" />
-                  <circle cx="60" cy="14" r="6" fill="#fbbf24" />
-                  <rect x="20" y="48" width="10" height="24" rx="5" fill="#38bdf8" />
-                  <rect x="90" y="48" width="10" height="24" rx="5" fill="#38bdf8" />
-                  <rect x="29" y="33" width="62" height="52" rx="20" fill="#f8fafc" />
-                  <rect x="38" y="43" width="44" height="30" rx="11" fill="#071029" />
-                  <circle cx="50" cy="56" r="5" fill="#38bdf8" />
-                  <circle cx="70" cy="56" r="5" fill="#38bdf8" />
-                  <path d="M53 65 Q60 70 67 65" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" />
-                  <rect x="44" y="88" width="32" height="15" rx="7.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
-                  <text x="60" y="99.5" text-anchor="middle" fill="#fff" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800">AI</text>
-                </svg>
-              </span>
-
-              <div class="ai-answer-body">
-                <h3>Giải đáp từ AI</h3>
-                <div id="ai-noi-dung-tra-loi" class="ai-answer-content"></div>
-              </div>
+    <main>
+      <section class="muc">
+        <h2>Các lỗi sai phổ biến & Cách khắc phục</h2>
+        <div class="danh-sach-loi">
+          <div class="the-loi">
+            <h3>1. Quên điều kiện logarit</h3>
+            <div class="o-sai">
+              <strong>Lỗi sai:</strong> Giải log<sub>2</sub>(x - 1) &lt; 3 chỉ viết x - 1 &lt; 8 mà quên điều kiện x - 1 &gt; 0.
+            </div>
+            <div class="o-sua">
+              <strong>Khắc phục:</strong> Đặt điều kiện biểu thức dưới dấu logarit lớn hơn 0 ngay từ đầu.
             </div>
           </div>
-        </section>
 
-        <section class="section-block">
-          <h2 class="section-heading">Gửi câu hỏi thắc mắc</h2>
-
-          <div class="form-embed-wrap">
-            <iframe
-              id="iframe-google-form"
-              title="Biểu mẫu Google Forms nhận thắc mắc"
-              src="https://docs.google.com/forms/d/e/1FAIpQLSc5nH8KSm_OY2HKtHzsBJlrJ93vqCNz4RVNuu0wRHLGllhFOQ/viewform?embedded=true"
-              width="100%"
-              height="640"
-              frameborder="0"
-              marginheight="0"
-              marginwidth="0"
-            >
-              Đang tải biểu mẫu Google Forms...
-            </iframe>
+          <div class="the-loi">
+            <h3>2. Quên đổi đơn vị chuẩn</h3>
+            <div class="o-sai">
+              <strong>Lỗi sai:</strong> Giữ nguyên cm, cm<sup>2</sup> hoặc °C khi thay vào công thức.
+            </div>
+            <div class="o-sua">
+              <strong>Khắc phục:</strong> Đổi đơn vị về m, m<sup>2</sup>, K trước khi tính toán.
+            </div>
           </div>
-        </section>
-      </main>
 
-      <footer class="site-footer">
-        <div class="footer-inner">
-          <div class="footer-brand">
-            <span>Góc Ôn Luyện A00</span>
+          <div class="the-loi">
+            <h3>3. Nhầm hóa trị của sắt</h3>
+            <div class="o-sai">
+              <strong>Lỗi sai:</strong> Cho Fe tác dụng với AgNO<sub>3</sub> dư nhưng vẫn tính theo hóa trị II.
+            </div>
+            <div class="o-sua">
+              <strong>Khắc phục:</strong> Chú ý từ "dư" để xác định đúng muối sắt(III).
+            </div>
           </div>
-          <nav class="footer-links" aria-label="Liên kết nhanh chân trang">
-            <a href="index.html">Trang chủ</a>
-            <a href="de-cuong.html">Đề cương</a>
-            <a href="dang-bai.html">Dạng bài</a>
-            <a href="de-on-tap.html">Đề ôn tập</a>
-            <a href="loi-sai.html">Lỗi sai &amp; Hỏi đáp</a>
-          </nav>
         </div>
-      </footer>
-    </div>
+      </section>
 
-    <script>
-      (function () {
-        var bieuMauAi = document.getElementById('form-hoi-ai');
-        var oNhapCauHoi = document.getElementById('ai-cau-hoi');
-        var nutHoiAi = document.getElementById('btn-hoi-ai');
-        var dongTrangThai = document.getElementById('ai-trang-thai');
-        var khungTraLoi = document.getElementById('ai-khung-tra-loi');
-        var noiDungTraLoi = document.getElementById('ai-noi-dung-tra-loi');
+      <section class="muc">
+        <h2> AI Gemini 3.5 Flash Lite</h2>
+        <form id="form-hoi-ai">
+          <label for="o-cau-hoi">Nhập câu hỏi thắc mắc:</label>
+          <textarea id="o-cau-hoi" rows="4" placeholder="Nhập câu hỏi bạn muốn AI giải đáp..."></textarea>
+          <button type="submit" class="nut-gui">Hỏi AI ngay</button>
+          <button type="reset" class="nut-xoa">Nhập lại</button>
+          <div id="trang-thai-ai"></div>
+        </form>
 
-        function hienThiCauTraLoi(vanBan) {
-          noiDungTraLoi.replaceChildren();
-          var cacDong = String(vanBan || '').split(/\n+/);
-          for (var i = 0; i < cacDong.length; i++) {
-            var dong = cacDong[i].trim();
-            if (!dong) continue;
-            var p = document.createElement('p');
-            p.textContent = dong;
-            noiDungTraLoi.appendChild(p);
+        <div id="khung-tra-loi">
+          <strong>Giải đáp từ AI:</strong>
+          <div id="noi-dung-tra-loi"></div>
+        </div>
+      </section>
+
+      <section class="muc">
+        <h2>Gửi câu hỏi thắc mắc và góp ý cho web</h2>
+        <div class="khung-form">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSc5nH8KSm_OY2HKtHzsBJlrJ93vqCNz4RVNuu0wRHLGllhFOQ/viewform?embedded=true"
+            width="100%"
+            height="620"
+            frameborder="0"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="chan-trang">
+      <div>Góc Ôn Luyện A00</div>
+      <div>
+        <a href="index.html">Trang chủ</a>
+        <a href="de-cuong.html">Đề cương</a>
+        <a href="dang-bai.html">Dạng bài</a>
+        <a href="de-on-tap.html">Đề ôn tập</a>
+        <a href="loi-sai.html">Lỗi sai & Hỏi đáp</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    var formAi = document.getElementById("form-hoi-ai");
+    var oCauHoi = document.getElementById("o-cau-hoi");
+    var trangThaiAi = document.getElementById("trang-thai-ai");
+    var khungTraLoi = document.getElementById("khung-tra-loi");
+    var noiDungTraLoi = document.getElementById("noi-dung-tra-loi");
+
+    formAi.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var cauHoi = oCauHoi.value.trim();
+
+      if (cauHoi === "") {
+        trangThaiAi.textContent = "Vui lòng nhập câu hỏi trước khi gửi.";
+        khungTraLoi.style.display = "none";
+        return;
+      }
+
+      if (window.location.protocol === "file:") {
+        trangThaiAi.textContent = "Đang mở file trực tiếp (file:///), hãy chạy trên Netlify hoặc máy chủ để gọi AI.";
+        khungTraLoi.style.display = "none";
+        return;
+      }
+
+      trangThaiAi.textContent = "Đang gửi câu hỏi tới AI...";
+      khungTraLoi.style.display = "none";
+
+      fetch("/.netlify/functions/ask-ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: cauHoi })
+      })
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.answer) {
+            trangThaiAi.textContent = "Đã nhận câu trả lời.";
+            noiDungTraLoi.textContent = data.answer;
+            khungTraLoi.style.display = "block";
+          } else {
+            trangThaiAi.textContent = (data && data.error) || "Không nhận được câu trả lời.";
           }
-          khungTraLoi.hidden = false;
-        }
-
-        bieuMauAi.addEventListener('submit', async function (suKien) {
-          suKien.preventDefault();
-          var question = oNhapCauHoi.value.trim();
-
-          if (!question) {
-            dongTrangThai.textContent = 'Vui lòng nhập câu hỏi trước khi gửi.';
-            khungTraLoi.hidden = true;
-            return;
-          }
-
-          if (window.location.protocol === 'file:') {
-            dongTrangThai.textContent =
-              'Đang mở tệp cục bộ (file:///), hãy mở trên Netlify hoặc máy chủ cục bộ để gọi AI.';
-            khungTraLoi.hidden = true;
-            return;
-          }
-
-          nutHoiAi.disabled = true;
-          dongTrangThai.textContent = 'Đang gửi câu hỏi tới AI...';
-          khungTraLoi.hidden = true;
-
-          try {
-            var phanHoi = await fetch('/.netlify/functions/ask-ai', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ question: question }),
-            });
-
-            var duLieu = await phanHoi.json();
-            if (!phanHoi.ok) {
-              dongTrangThai.textContent =
-                (duLieu && duLieu.error) || 'Không thể nhận câu trả lời từ AI.';
-              return;
-            }
-
-            dongTrangThai.textContent = 'Đã nhận giải đáp từ AI.';
-            hienThiCauTraLoi(duLieu.answer);
-          } catch (loi) {
-            dongTrangThai.textContent =
-              'Lỗi kết nối tới /.netlify/functions/ask-ai. Vui lòng thử lại.';
-          } finally {
-            nutHoiAi.disabled = false;
-          }
+        })
+        .catch(function () {
+          trangThaiAi.textContent = "Lỗi kết nối tới máy chủ.";
         });
+    });
 
-        bieuMauAi.addEventListener('reset', function () {
-          dongTrangThai.textContent = '';
-          khungTraLoi.hidden = true;
-          noiDungTraLoi.replaceChildren();
-        });
-      })();
-    </script>
-  </body>
+    formAi.addEventListener("reset", function () {
+      trangThaiAi.textContent = "";
+      noiDungTraLoi.textContent = "";
+      khungTraLoi.style.display = "none";
+    });
+  </script>
+</body>
 </html>
