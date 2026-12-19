@@ -1,531 +1,315 @@
 <!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Đề Cương &amp; Mẹo Tránh Bẫy - Góc Ôn Luyện A00</title>
-    <meta
-      name="description"
-      content="Tổng hợp đề cương Toán, Lý, Hóa lớp 12 theo chương và mẹo tránh bẫy lý thuyết."
-    />
-    <link rel="icon" type="image/png" href="astro-logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg-deep: #040817;
-        --bg-card: rgba(15, 25, 56, 0.84);
-        --bg-elevated: rgba(23, 36, 78, 0.78);
-        --text-main: #f8fafc;
-        --text-soft: #cbd5e1;
-        --text-muted: #94a3b8;
-        --cyan: #38bdf8;
-        --indigo: #818cf8;
-        --pink: #f472b6;
-        --gold: #fbbf24;
-        --emerald: #34d399;
-      }
-      *, *::before, *::after { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        padding: 24px 16px;
-        font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-        color: var(--text-main);
-        line-height: 1.65;
-        background-color: var(--bg-deep);
-        background-image:
-          radial-gradient(circle at 10% 12%, rgba(56, 189, 248, 0.24) 0%, transparent 38%),
-          radial-gradient(circle at 90% 16%, rgba(168, 85, 247, 0.22) 0%, transparent 40%),
-          radial-gradient(circle at 82% 88%, rgba(59, 130, 246, 0.2) 0%, transparent 42%),
-          radial-gradient(circle at 14% 85%, rgba(251, 191, 36, 0.12) 0%, transparent 36%),
-          linear-gradient(160deg, #040817 0%, #0b1433 52%, #050a1e 100%);
-        overflow-x: hidden;
-      }
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        pointer-events: none;
-        background-image:
-          radial-gradient(1.6px 1.6px at 7% 14%, #fff 50%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 20% 42%, #7dd3fc 50%, transparent 100%),
-          radial-gradient(2px 2px at 92% 18%, #fde047 50%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 84% 66%, #f9a8d4 50%, transparent 100%),
-          linear-gradient(rgba(96, 165, 250, 0.06) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
-      }
-      .site-frame {
-        max-width: 1140px;
-        margin: 0 auto;
-        padding: 26px 28px;
-        border-radius: 26px;
-        border: 3px solid transparent;
-        background:
-          linear-gradient(180deg, rgba(11, 19, 48, 0.94) 0%, rgba(7, 12, 34, 0.97) 100%) padding-box,
-          linear-gradient(135deg, #38bdf8 0%, #818cf8 35%, #f472b6 70%, #fbbf24 100%) border-box;
-        box-shadow: 0 0 40px rgba(56, 189, 248, 0.25), 0 24px 65px rgba(2, 6, 23, 0.9);
-        position: relative;
-      }
-      .site-frame::before, .site-frame::after {
-        content: '✦';
-        position: absolute;
-        top: 12px;
-        font-size: 1rem;
-        pointer-events: none;
-      }
-      .site-frame::before { left: 16px; color: var(--gold); }
-      .site-frame::after { right: 16px; color: var(--cyan); }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề Cương & Mẹo Tránh Bẫy Lý Thuyết</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #0b132b;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
 
-      .site-header {
-        padding-bottom: 20px;
-        margin-bottom: 24px;
-        border-bottom: 1.5px solid rgba(96, 165, 250, 0.28);
-      }
-      .header-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        flex-wrap: wrap;
-      }
-      .brand-group { display: flex; align-items: center; gap: 16px; }
-      .logo-orbit {
-        width: 78px;
-        height: 78px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        padding: 3px;
-        background: conic-gradient(from 40deg, var(--cyan), var(--indigo), var(--pink), var(--gold), var(--cyan));
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.42);
-      }
-      .astro-logo-img {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        object-fit: cover;
-        display: block;
-        background: #040817;
-      }
-      .astro-logo-fallback {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #2563eb, #040817 75%);
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-weight: 800;
-        font-size: 0.85rem;
-      }
-      .club-badge {
-        display: inline-flex;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--gold);
-        background: rgba(251, 191, 36, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 3px 10px;
-        border-radius: 999px;
-      }
-      .site-title {
-        margin: 4px 0 2px;
-        font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-        font-weight: 800;
-        background: linear-gradient(95deg, #ffffff 10%, #bae6fd 58%, #c4b5fd 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-      .site-subtitle { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
-      .subject-pills-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-      .pill-tag {
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(15, 23, 42, 0.8);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: var(--text-soft);
-      }
-      .pill-math { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
-      .pill-physics { border-color: rgba(129, 140, 248, 0.55); color: #c7d2fe; }
-      .pill-chem { border-color: rgba(52, 211, 153, 0.55); color: #6ee7b7; }
+    .khung-web {
+      max-width: 1050px;
+      margin: 0 auto;
+      background-color: #1c2541;
+      border: 2px solid #3a506b;
+      border-radius: 16px;
+      padding: 24px;
+    }
 
-      .main-nav {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-top: 18px;
-        padding: 8px;
-        background: rgba(5, 10, 28, 0.78);
-        border: 1px solid rgba(96, 165, 250, 0.28);
-        border-radius: 15px;
-      }
-      .nav-link {
-        text-decoration: none;
-        color: var(--text-soft);
-        font-size: 0.92rem;
-        font-weight: 600;
-        padding: 8px 15px;
-        border-radius: 10px;
-        border: 1px solid transparent;
-        transition: 0.2s ease;
-      }
-      .nav-link:hover {
-        color: #fff;
-        background: rgba(56, 189, 248, 0.14);
-        border-color: rgba(56, 189, 248, 0.4);
-      }
-      .nav-link.active {
-        color: #031126;
-        font-weight: 700;
-        background: linear-gradient(135deg, #7dd3fc, #60a5fa 60%, #a78bfa);
-        box-shadow: 0 5px 16px rgba(56, 189, 248, 0.35);
-      }
+    .dau-trang {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #3a506b;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
 
-      main { display: flex; flex-direction: column; gap: 24px; }
-      .section-block {
-        background: var(--bg-card);
-        border: 1.5px solid rgba(96, 165, 250, 0.32);
-        border-radius: 18px;
-        padding: 22px 24px;
-        box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
-      }
-      .section-heading {
-        margin: 0 0 10px;
-        font-size: 1.28rem;
-        font-weight: 700;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .section-heading::before {
-        content: '';
-        width: 5px;
-        height: 22px;
-        border-radius: 99px;
-        background: linear-gradient(180deg, var(--cyan), var(--pink));
-        flex-shrink: 0;
-      }
-      .section-lead { margin: 0 0 16px; color: var(--text-soft); font-size: 0.94rem; }
+    .logo-nhom {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #5bc0be;
+    }
 
-      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      .syllabus-card {
-        background: var(--bg-elevated);
-        border: 1.5px solid rgba(96, 165, 250, 0.3);
-        border-top: 4px solid var(--cyan);
-        border-radius: 14px;
-        padding: 18px;
-        transition: 0.2s ease;
-      }
-      .syllabus-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.58); }
-      .syllabus-card.subject-math { border-top-color: var(--cyan); }
-      .syllabus-card.subject-physics { border-top-color: var(--indigo); }
-      .syllabus-card.subject-chem { border-top-color: var(--emerald); }
-      .syllabus-card h3 { margin: 0 0 12px; font-size: 1.1rem; color: #fff; }
-      .syllabus-list {
-        margin: 0;
-        padding-left: 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        color: var(--text-soft);
-        font-size: 0.92rem;
-      }
-      .syllabus-list strong { color: #fff; }
+    .tieu-de-chinh {
+      margin: 0;
+      font-size: 26px;
+    }
 
-      .trap-section {
-        border: 2px solid transparent;
-        background:
-          linear-gradient(145deg, rgba(16, 25, 58, 0.95), rgba(9, 15, 38, 0.95)) padding-box,
-          linear-gradient(135deg, rgba(251, 191, 36, 0.7), rgba(244, 114, 182, 0.65), rgba(56, 189, 248, 0.7)) border-box;
-      }
-      .trap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      blockquote.trap-card {
-        margin: 0;
-        padding: 18px;
-        background: rgba(9, 16, 38, 0.85);
-        border: 1.5px solid rgba(251, 191, 36, 0.38);
-        border-left: 5px solid var(--gold);
-        border-radius: 13px;
-        color: var(--text-soft);
-        font-size: 0.92rem;
-      }
-      blockquote.trap-card p { margin: 0; }
-      mark {
-        display: inline-block;
-        margin-bottom: 6px;
-        padding: 2px 9px;
-        border-radius: 6px;
-        background: rgba(251, 191, 36, 0.22);
-        border: 1px solid rgba(251, 191, 36, 0.55);
-        color: #fde68a;
-      }
+    .thanh-menu {
+      margin-bottom: 24px;
+    }
 
-      .quiz-list { display: flex; flex-direction: column; gap: 12px; }
-      details.quiz-card {
-        background: var(--bg-elevated);
-        border: 1.5px solid rgba(96, 165, 250, 0.3);
-        border-radius: 13px;
-        padding: 14px 18px;
-        transition: 0.2s ease;
-      }
-      details.quiz-card[open] { border-color: var(--cyan); background: rgba(18, 32, 72, 0.92); }
-      details.quiz-card summary {
-        cursor: pointer;
-        font-weight: 600;
-        color: #fff;
-        list-style: none;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      details.quiz-card summary::-webkit-details-marker { display: none; }
-      details.quiz-card summary::after {
-        content: 'Xem đáp án ▾';
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--cyan);
-        background: rgba(56, 189, 248, 0.16);
-        padding: 4px 10px;
-        border-radius: 999px;
-        flex-shrink: 0;
-      }
-      details.quiz-card[open] summary::after {
-        content: 'Thu gọn ▴';
-        color: var(--gold);
-        background: rgba(251, 191, 36, 0.16);
-      }
-      .quiz-answer {
-        margin: 12px 0 2px;
-        padding: 12px 14px;
-        border-radius: 10px;
-        background: rgba(52, 211, 153, 0.12);
-        border: 1px solid rgba(52, 211, 153, 0.42);
-        color: #d1fae5;
-        font-size: 0.93rem;
-      }
+    .thanh-menu a {
+      display: inline-block;
+      color: #e2e8f0;
+      text-decoration: none;
+      background-color: #273459;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-right: 8px;
+      margin-bottom: 6px;
+    }
 
-      .site-footer {
-        margin-top: 24px;
-        padding-top: 18px;
-        border-top: 1px solid rgba(96, 165, 250, 0.28);
-      }
-      .footer-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-      .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; }
-      .footer-mini-logo {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1.5px solid var(--cyan);
-      }
-      .footer-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
-      .footer-links a { color: var(--text-muted); text-decoration: none; }
-      .footer-links a:hover { color: var(--cyan); }
-      .footer-note { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+    .thanh-menu a.dang-chon {
+      background-color: #5bc0be;
+      color: #0b132b;
+      font-weight: bold;
+    }
 
-      @media (max-width: 900px) { .grid-3, .trap-grid { grid-template-columns: 1fr; } }
-      @media (max-width: 660px) {
-        body { padding: 10px 8px; }
-        .site-frame { padding: 16px 14px; border-radius: 18px; }
+    .muc {
+      background-color: #141c33;
+      border: 1px solid #3a506b;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .muc h2 {
+      margin-top: 0;
+      color: #7dd3fc;
+      font-size: 20px;
+    }
+
+    .luoi-mon {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .the-mon {
+      background-color: #1f2a48;
+      border: 1px solid #3a506b;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .the-mon h3 {
+      margin-top: 0;
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .the-mon ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .the-mon li {
+      margin-bottom: 8px;
+    }
+
+    .luoi-bay {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .the-bay {
+      background-color: #1f2a48;
+      border: 1px solid #3a506b;
+      border-left: 4px solid #fde047;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .nhan-bay {
+      display: inline-block;
+      background-color: #3a3216;
+      color: #fde047;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .khung-cau-hoi {
+      background-color: #1f2a48;
+      border: 1px solid #3a506b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .nut-dap-an {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #5bc0be;
+      color: #0b132b;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .dap-an {
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      background-color: #13312b;
+      border-left: 4px solid #34d399;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .chan-trang {
+      border-top: 1px solid #3a506b;
+      padding-top: 16px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .chan-trang a {
+      color: #93c5fd;
+      text-decoration: none;
+      margin-right: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .luoi-mon, .luoi-bay {
+        grid-template-columns: 1fr;
       }
-    </style>
-  </head>
-  <body>
-    <div class="site-frame">
-      <header class="site-header">
-        <div class="header-top">
-          <div class="brand-group">
-            <div class="logo-orbit">
-              <img
-                src="astro-logo.png"
-                alt="Logo Astro High School IT Club"
-                width="72"
-                height="72"
-                class="astro-logo-img"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="astro-logo-fallback" style="display: none" aria-hidden="true">ASTRO</span>
-            </div>
+    }
+  </style>
+</head>
+<body>
+  <div class="khung-web">
+    <header class="dau-trang">
+      <img src="logo-nhom.png" alt="Logo nhóm" class="logo-nhom">
+      <h1 class="tieu-de-chinh">Đề Cương & Mẹo Tránh Bẫy Lý Thuyết</h1>
+    </header>
+
+    <nav class="thanh-menu">
+      <a href="index.html">Trang chủ</a>
+      <a href="de-cuong.html" class="dang-chon">Đề cương</a>
+      <a href="dang-bai.html">Dạng bài</a>
+      <a href="de-on-tap.html">Đề ôn tập</a>
+      <a href="loi-sai.html">Lỗi sai & Hỏi đáp</a>
+    </nav>
+
+    <main>
+      <section class="muc">
+        <h2>Tổng hợp đề cương theo chương</h2>
+        <div class="luoi-mon">
+          <div class="the-mon">
+            <h3>Môn Toán học</h3>
+            <ol>
+              <li><strong>Ứng dụng đạo hàm:</strong> Đơn điệu, cực trị, GTLN - GTNN và tiệm cận.</li>
+              <li><strong>Nguyên hàm & Tích phân:</strong> Công thức cơ bản, diện tích và thể tích.</li>
+              <li><strong>Hình học Oxyz:</strong> Mặt phẳng, đường thẳng, mặt cầu.</li>
+              <li><strong>Xác suất có điều kiện:</strong> Công thức nhân và công thức Bayes.</li>
+            </ol>
+          </div>
+
+          <div class="the-mon">
+            <h3>Môn Vật lí</h3>
+            <ol>
+              <li><strong>Vật lí nhiệt:</strong> Nội năng và định luật I nhiệt động lực học.</li>
+              <li><strong>Khí lí tưởng:</strong> Các đẳng quá trình và phương trình pV = nRT.</li>
+              <li><strong>Từ trường:</strong> Lực từ, cảm ứng từ và cảm ứng điện từ.</li>
+              <li><strong>Vật lí hạt nhân:</strong> Độ hụt khối và định luật phóng xạ.</li>
+            </ol>
+          </div>
+
+          <div class="the-mon">
+            <h3>Môn Hóa học</h3>
+            <ol>
+              <li><strong>Ester - Lipid:</strong> Phản ứng thủy phân trong axit và kiềm.</li>
+              <li><strong>Carbohydrate:</strong> Glucose, fructose tráng bạc với AgNO<sub>3</sub>/NH<sub>3</sub>.</li>
+              <li><strong>Amine - Amino acid:</strong> Tính bazơ và tính lưỡng tính.</li>
+              <li><strong>Kim loại & Điện hóa:</strong> Pin điện hóa và điện phân dung dịch.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="muc">
+        <h2>Mẹo tránh bẫy lý thuyết</h2>
+        <div class="luoi-bay">
+          <div class="the-bay">
+            <span class="nhan-bay">Bẫy 1 - Toán học</span>
             <div>
-              <span class="club-badge">✦ Astro High School IT Club</span>
-              <h1 class="site-title">Đề Cương &amp; Mẹo Tránh Bẫy Lý Thuyết</h1>
-              <p class="site-subtitle">Hệ thống hóa kiến thức trọng tâm Toán - Vật lí - Hóa học 12</p>
+              f'(x<sub>0</sub>) = 0 chưa đủ kết luận x<sub>0</sub> là cực trị; đạo hàm phải đổi dấu khi qua x<sub>0</sub>. Ví dụ y = x<sup>3</sup> có y'(0) = 0 nhưng không có cực trị.
             </div>
           </div>
-          <div class="subject-pills-bar">
-            <span class="pill-tag pill-math">Toán học</span>
-            <span class="pill-tag pill-physics">Vật lí</span>
-            <span class="pill-tag pill-chem">Hóa học</span>
+
+          <div class="the-bay">
+            <span class="nhan-bay">Bẫy 2 - Vật lí</span>
+            <div>
+              Khi dùng phương trình khí lí tưởng luôn phải đổi nhiệt độ sang Kelvin: T(K) = t(°C) + 273.
+            </div>
+          </div>
+
+          <div class="the-bay">
+            <span class="nhan-bay">Bẫy 3 - Hóa học</span>
+            <div>
+              Saccharose không tráng bạc trực tiếp vì liên kết giữa gốc glucose và fructose khóa khả năng mở vòng tạo nhóm -CHO; thủy phân xong mới tráng bạc.
+            </div>
           </div>
         </div>
+      </section>
 
-        <nav class="main-nav" aria-label="Menu chính">
-          <a class="nav-link" href="index.html">Trang chủ</a>
-          <a class="nav-link active" href="de-cuong.html" aria-current="page">Đề cương</a>
-          <a class="nav-link" href="dang-bai.html">Dạng bài</a>
-          <a class="nav-link" href="de-on-tap.html">Đề ôn tập</a>
-          <a class="nav-link" href="loi-sai.html">Lỗi sai &amp; Hỏi đáp</a>
-        </nav>
-      </header>
+      <section class="muc">
+        <h2>Kiểm tra nhanh</h2>
 
-      <main>
-        <section class="section-block">
-          <h2 class="section-heading">Tổng hợp đề cương theo chương</h2>
-          <p class="section-lead">
-            Các chủ đề cốt lõi thường xuất hiện trong đề kiểm tra định kỳ và đề thi tốt nghiệp THPT.
-          </p>
-          <div class="grid-3">
-            <article class="syllabus-card subject-math">
-              <h3>📐 Môn Toán học 12</h3>
-              <ol class="syllabus-list">
-                <li><strong>Ứng dụng đạo hàm:</strong> Đơn điệu, cực trị, GTLN - GTNN và đường tiệm cận.</li>
-                <li><strong>Nguyên hàm &amp; Tích phân:</strong> Công thức cơ bản và tính diện tích, thể tích.</li>
-                <li><strong>Hình học Oxyz:</strong> Phương trình mặt phẳng, đường thẳng, mặt cầu.</li>
-                <li><strong>Xác suất có điều kiện:</strong> Công thức nhân và công thức Bayes.</li>
-              </ol>
-            </article>
-
-            <article class="syllabus-card subject-physics">
-              <h3>⚡ Môn Vật lí 12</h3>
-              <ol class="syllabus-list">
-                <li><strong>Vật lí nhiệt:</strong> Nội năng và định luật I nhiệt động lực học.</li>
-                <li><strong>Khí lí tưởng:</strong> Các đẳng quá trình và phương trình pV = nRT.</li>
-                <li><strong>Từ trường:</strong> Lực từ, cảm ứng từ và hiện tượng cảm ứng điện từ.</li>
-                <li><strong>Vật lí hạt nhân:</strong> Độ hụt khối và định luật phóng xạ.</li>
-              </ol>
-            </article>
-
-            <article class="syllabus-card subject-chem">
-              <h3>🧪 Môn Hóa học 12</h3>
-              <ol class="syllabus-list">
-                <li><strong>Ester - Lipid:</strong> Phản ứng thủy phân trong axit và kiềm.</li>
-                <li>
-                  <strong>Carbohydrate:</strong> Glucose, fructose tráng bạc với
-                  AgNO<sub>3</sub>/NH<sub>3</sub>.
-                </li>
-                <li><strong>Amine - Amino acid:</strong> Tính bazơ và tính lưỡng tính.</li>
-                <li><strong>Đại cương kim loại &amp; Điện hóa:</strong> Pin điện hóa và điện phân dung dịch.</li>
-              </ol>
-            </article>
-          </div>
-        </section>
-
-        <section class="section-block trap-section">
-          <h2 class="section-heading">Ghi chú: Mẹo tránh bẫy lý thuyết</h2>
-          <p class="section-lead">
-            Những điểm dễ nhầm lẫn khiến thí sinh mất điểm oan ở câu hỏi lý thuyết Đúng/Sai.
-          </p>
-          <div class="trap-grid">
-            <blockquote class="trap-card">
-              <p>
-                <mark><strong>Bẫy 1 (Toán học):</strong></mark><br />
-                Phương trình f'(x<sub>0</sub>) = 0 chưa đủ kết luận x<sub>0</sub> là cực trị; đạo
-                hàm f'(x) phải đổi dấu khi qua x<sub>0</sub>. Ví dụ y = x<sup>3</sup> có y'(0) = 0
-                nhưng không có cực trị.
-              </p>
-            </blockquote>
-
-            <blockquote class="trap-card">
-              <p>
-                <mark><strong>Bẫy 2 (Vật lí):</strong></mark><br />
-                Khi dùng phương trình khí lí tưởng luôn phải đổi nhiệt độ sang Kelvin: T(K) =
-                t(°C) + 273.
-              </p>
-            </blockquote>
-
-            <blockquote class="trap-card">
-              <p>
-                <mark><strong>Bẫy 3 (Hóa học):</strong></mark><br />
-                <strong>Lưu ý bẫy cấu tạo của saccharose:</strong> Dù phân tử saccharose gồm một gốc
-                glucose và một gốc fructose liên kết với nhau, nhưng liên kết giữa hai gốc khóa mất
-                khả năng mở vòng tạo nhóm &ndash;CHO trong dung dịch
-                AgNO<sub>3</sub>/NH<sub>3</sub>; vì vậy saccharose <strong>không</strong> tráng bạc
-                trực tiếp (chỉ khi thủy phân mới tạo glucose và fructose để tham gia phản ứng tráng
-                bạc).
-              </p>
-            </blockquote>
-          </div>
-        </section>
-
-        <section class="section-block">
-          <h2 class="section-heading">Kiểm tra nhanh (bấm để ẩn/hiện đáp án)</h2>
-          <p class="section-lead">Tự trả lời nhẩm trước khi bấm mở hộp đáp án để kiểm tra trí nhớ.</p>
-          <div class="quiz-list">
-            <details class="quiz-card">
-              <summary>
-                Câu 1 (Toán): Đồ thị y = (2x - 1) / (x + 1) có đường tiệm cận đứng là gì?
-              </summary>
-              <p class="quiz-answer">
-                <strong>Đáp án:</strong> Tiệm cận đứng là x = -1 (nghiệm của mẫu thức x + 1 = 0).
-              </p>
-            </details>
-
-            <details class="quiz-card">
-              <summary>
-                Câu 2 (Hóa): Thủy phân ester CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> trong NaOH
-                thu được sản phẩm nào?
-              </summary>
-              <p class="quiz-answer">
-                <strong>Đáp án:</strong> Muối CH<sub>3</sub>COONa và ancol
-                C<sub>2</sub>H<sub>5</sub>OH.
-              </p>
-            </details>
-
-            <details class="quiz-card">
-              <summary>
-                Câu 3 (Vật lí): Trong hệ thức &Delta;U = A + Q, khí nhận nhiệt và thực hiện công thì
-                dấu của Q và A như thế nào?
-              </summary>
-              <p class="quiz-answer">
-                <strong>Đáp án:</strong> Khí nhận nhiệt nên Q &gt; 0; khí thực hiện công nên A &lt; 0.
-              </p>
-            </details>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="footer-inner">
-          <div class="footer-brand">
-            <img
-              src="astro-logo.png"
-              alt="Astro Club"
-              width="30"
-              height="30"
-              class="footer-mini-logo"
-              onerror="this.style.display='none';"
-            />
-            <span>Góc Ôn Luyện A00 • Astro High School IT Club</span>
-          </div>
-          <nav class="footer-links" aria-label="Liên kết nhanh chân trang">
-            <a href="index.html">Trang chủ</a>
-            <a href="de-cuong.html">Đề cương</a>
-            <a href="dang-bai.html">Dạng bài</a>
-            <a href="de-on-tap.html">Đề ôn tập</a>
-            <a href="loi-sai.html">Lỗi sai &amp; Hỏi đáp</a>
-          </nav>
-          <p class="footer-note">Nắm chắc lý thuyết là chìa khóa đạt điểm cao.</p>
+        <div class="khung-cau-hoi">
+          <div>Câu 1 (Toán): Đồ thị y = (2x - 1) / (x + 1) có tiệm cận đứng là gì?</div>
+          <button type="button" class="nut-dap-an" onclick="batTatDapAn('da1')">Xem đáp án</button>
+          <div id="da1" class="dap-an">Đáp án: Tiệm cận đứng là x = -1.</div>
         </div>
-      </footer>
-    </div>
-  </body>
+
+        <div class="khung-cau-hoi">
+          <div>Câu 2 (Hóa): Thủy phân CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> trong NaOH thu được sản phẩm nào?</div>
+          <button type="button" class="nut-dap-an" onclick="batTatDapAn('da2')">Xem đáp án</button>
+          <div id="da2" class="dap-an">Đáp án: Muối CH<sub>3</sub>COONa và ancol C<sub>2</sub>H<sub>5</sub>OH.</div>
+        </div>
+
+        <div class="khung-cau-hoi">
+          <div>Câu 3 (Vật lí): Trong hệ thức &Delta;U = A + Q, khí nhận nhiệt và thực hiện công thì dấu của Q và A thế nào?</div>
+          <button type="button" class="nut-dap-an" onclick="batTatDapAn('da3')">Xem đáp án</button>
+          <div id="da3" class="dap-an">Đáp án: Q &gt; 0 và A &lt; 0.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="chan-trang">
+      <div>Góc Ôn Luyện A00</div>
+      <div>
+        <a href="index.html">Trang chủ</a>
+        <a href="de-cuong.html">Đề cương</a>
+        <a href="dang-bai.html">Dạng bài</a>
+        <a href="de-on-tap.html">Đề ôn tập</a>
+        <a href="loi-sai.html">Lỗi sai & Hỏi đáp</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function batTatDapAn(idDapAn) {
+      var oDapAn = document.getElementById(idDapAn);
+      if (oDapAn.style.display === "block") {
+        oDapAn.style.display = "none";
+      } else {
+        oDapAn.style.display = "block";
+      }
+    }
+  </script>
+</body>
 </html>
