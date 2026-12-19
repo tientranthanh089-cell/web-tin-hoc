@@ -4,138 +4,597 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bảng Phân Loại Dạng Bài Tập - Góc Ôn Luyện A00</title>
-    <meta
-      name="description"
-      content="Bảng phân loại dạng bài tập Toán, Lý, Hóa lớp 12."
+    <meta name="description" content="Bảng phân loại dạng bài tập Toán, Lý, Hóa lớp 12." />
+    <link rel="icon" type="image/png" href="astro-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
+    <style>
+      :root {
+        --bg-deep: #040817;
+        --bg-card: rgba(15, 25, 56, 0.84);
+        --text-main: #f8fafc;
+        --text-soft: #cbd5e1;
+        --text-muted: #94a3b8;
+        --cyan: #38bdf8;
+        --blue: #60a5fa;
+        --indigo: #818cf8;
+        --pink: #f472b6;
+        --gold: #fbbf24;
+        --emerald: #34d399;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px 16px;
+        font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+        color: var(--text-main);
+        line-height: 1.65;
+        background-color: var(--bg-deep);
+        background-image:
+          radial-gradient(circle at 10% 12%, rgba(56, 189, 248, 0.24) 0%, transparent 38%),
+          radial-gradient(circle at 90% 16%, rgba(168, 85, 247, 0.22) 0%, transparent 40%),
+          radial-gradient(circle at 82% 88%, rgba(59, 130, 246, 0.2) 0%, transparent 42%),
+          radial-gradient(circle at 14% 85%, rgba(251, 191, 36, 0.12) 0%, transparent 36%),
+          linear-gradient(160deg, #040817 0%, #0b1433 52%, #050a1e 100%);
+        overflow-x: hidden;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background-image:
+          radial-gradient(1.6px 1.6px at 7% 14%, #fff 50%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 20% 42%, #7dd3fc 50%, transparent 100%),
+          radial-gradient(2px 2px at 92% 18%, #fde047 50%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 84% 66%, #f9a8d4 50%, transparent 100%),
+          linear-gradient(rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      }
+      .site-frame {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 26px 28px;
+        border-radius: 26px;
+        border: 3px solid transparent;
+        background:
+          linear-gradient(180deg, rgba(11, 19, 48, 0.94) 0%, rgba(7, 12, 34, 0.97) 100%) padding-box,
+          linear-gradient(135deg, #38bdf8 0%, #818cf8 35%, #f472b6 70%, #fbbf24 100%) border-box;
+        box-shadow: 0 0 40px rgba(56, 189, 248, 0.25), 0 24px 65px rgba(2, 6, 23, 0.9);
+        position: relative;
+      }
+      .site-frame::before, .site-frame::after {
+        content: '✦';
+        position: absolute;
+        top: 12px;
+        font-size: 1rem;
+        pointer-events: none;
+      }
+      .site-frame::before { left: 16px; color: var(--gold); }
+      .site-frame::after { right: 16px; color: var(--cyan); }
+
+      .site-header {
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+        border-bottom: 1.5px solid rgba(96, 165, 250, 0.28);
+      }
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .brand-group { display: flex; align-items: center; gap: 16px; }
+      .logo-orbit {
+        width: 78px;
+        height: 78px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        padding: 3px;
+        background: conic-gradient(from 40deg, var(--cyan), var(--indigo), var(--pink), var(--gold), var(--cyan));
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.42);
+      }
+      .astro-logo-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        background: #040817;
+      }
+      .astro-logo-fallback {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #2563eb, #040817 75%);
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+      .club-badge {
+        display: inline-flex;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--gold);
+        background: rgba(251, 191, 36, 0.14);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .site-title {
+        margin: 4px 0 2px;
+        font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+        font-weight: 800;
+        background: linear-gradient(95deg, #ffffff 10%, #bae6fd 58%, #c4b5fd 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .site-subtitle { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+      .subject-pills-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pill-tag {
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        color: var(--text-soft);
+      }
+      .pill-math { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
+      .pill-physics { border-color: rgba(129, 140, 248, 0.55); color: #c7d2fe; }
+      .pill-chem { border-color: rgba(52, 211, 153, 0.55); color: #6ee7b7; }
+
+      .main-nav {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        padding: 8px;
+        background: rgba(5, 10, 28, 0.78);
+        border: 1px solid rgba(96, 165, 250, 0.28);
+        border-radius: 15px;
+      }
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-soft);
+        font-size: 0.92rem;
+        font-weight: 600;
+        padding: 8px 15px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        transition: 0.2s ease;
+      }
+      .nav-link:hover {
+        color: #fff;
+        background: rgba(56, 189, 248, 0.14);
+        border-color: rgba(56, 189, 248, 0.4);
+      }
+      .nav-link.active {
+        color: #031126;
+        font-weight: 700;
+        background: linear-gradient(135deg, #7dd3fc, #60a5fa 60%, #a78bfa);
+        box-shadow: 0 5px 16px rgba(56, 189, 248, 0.35);
+      }
+
+      main { display: flex; flex-direction: column; gap: 24px; }
+      .section-block {
+        background: var(--bg-card);
+        border: 1.5px solid rgba(96, 165, 250, 0.32);
+        border-radius: 18px;
+        padding: 22px 24px;
+        box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
+      }
+      .table-section {
+        border: 2px solid transparent;
+        background:
+          linear-gradient(160deg, rgba(15, 25, 58, 0.95), rgba(8, 15, 38, 0.96)) padding-box,
+          linear-gradient(135deg, #38bdf8, #818cf8, #f472b6) border-box;
+      }
+      .section-heading {
+        margin: 0 0 10px;
+        font-size: 1.28rem;
+        font-weight: 700;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-heading::before {
+        content: '';
+        width: 5px;
+        height: 22px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, var(--cyan), var(--pink));
+        flex-shrink: 0;
+      }
+      .section-lead { margin: 0 0 16px; color: var(--text-soft); font-size: 0.94rem; }
+
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .filter-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+      .filter-btn {
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        background: rgba(10, 17, 42, 0.8);
+        color: var(--text-soft);
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+      .filter-btn:hover { border-color: var(--cyan); color: #fff; }
+      .filter-btn.active {
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #041024;
+        border-color: transparent;
+        font-weight: 700;
+      }
+      .table-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+      .table-wrapper {
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1.5px solid rgba(96, 165, 250, 0.42);
+        background: rgba(6, 11, 28, 0.82);
+      }
+      table.data-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.93rem; }
+      table.data-table thead th {
+        text-align: left;
+        padding: 14px 16px;
+        color: #fff;
+        font-weight: 700;
+        background: linear-gradient(90deg, rgba(30, 64, 175, 0.92), rgba(109, 40, 217, 0.9));
+        border-bottom: 2px solid var(--cyan);
+      }
+      table.data-table tbody td {
+        padding: 15px 16px;
+        border-bottom: 1px solid rgba(96, 165, 250, 0.16);
+        vertical-align: top;
+        color: var(--text-soft);
+      }
+      table.data-table tbody tr:nth-child(even) { background: rgba(15, 24, 54, 0.5); }
+      table.data-table tbody tr:hover { background: rgba(56, 189, 248, 0.1); }
+      .subject-chip {
+        display: inline-block;
+        font-size: 0.73rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+      }
+      .chip-math { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+      .chip-physics { background: rgba(129, 140, 248, 0.22); color: #c7d2fe; }
+      .chip-chem { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+      .formula-code {
+        display: inline-block;
+        background: rgba(4, 7, 20, 0.8);
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        color: #bae6fd;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.88em;
+      }
+      .example-list { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+      .tips-banner {
+        border: 1.5px dashed rgba(251, 191, 36, 0.55);
+        background: linear-gradient(125deg, rgba(24, 38, 86, 0.85), rgba(14, 22, 52, 0.92));
+      }
+      .tips-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .tip-item {
+        background: rgba(5, 10, 28, 0.65);
+        border: 1px solid rgba(96, 165, 250, 0.25);
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 0.89rem;
+        color: var(--text-soft);
+      }
+      .tip-item strong { display: block; color: var(--gold); margin-bottom: 4px; }
+
+      .site-footer {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(96, 165, 250, 0.28);
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; }
+      .footer-mini-logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1.5px solid var(--cyan);
+      }
+      .footer-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+      .footer-links a { color: var(--text-muted); text-decoration: none; }
+      .footer-links a:hover { color: var(--cyan); }
+      .footer-note { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+
+      @media (max-width: 900px) { .tips-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 660px) {
+        body { padding: 10px 8px; }
+        .site-frame { padding: 16px 14px; border-radius: 18px; }
+      }
+    </style>
   </head>
   <body>
-    <!-- PHẦN ĐẦU TRANG (<header>) -->
-    <header>
-      <h1>Bảng Phân Loại Dạng Bài Tập Trọng Tâm</h1>
+    <div class="site-frame">
+      <header class="site-header">
+        <div class="header-top">
+          <div class="brand-group">
+            <div class="logo-orbit">
+              <img
+                src="astro-logo.png"
+                alt="Logo Astro High School IT Club"
+                width="72"
+                height="72"
+                class="astro-logo-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="astro-logo-fallback" style="display: none" aria-hidden="true">ASTRO</span>
+            </div>
+            <div>
+              <span class="club-badge">✦ Astro High School IT Club</span>
+              <h1 class="site-title">Bảng Phân Loại Dạng Bài Tập Trọng Tâm</h1>
+              <p class="site-subtitle">Phương pháp giải nhanh &amp; ví dụ minh họa chuẩn A00</p>
+            </div>
+          </div>
+          <div class="subject-pills-bar">
+            <span class="pill-tag pill-math">2 dạng Toán</span>
+            <span class="pill-tag pill-physics">2 dạng Vật lí</span>
+            <span class="pill-tag pill-chem">2 dạng Hóa học</span>
+          </div>
+        </div>
 
-      <nav aria-label="Menu chính">
-        <a href="index.html">Trang chủ</a> |
-        <a href="de-cuong.html">Đề cương</a> |
-        <a href="dang-bai.html"><strong>Dạng bài</strong></a> |
-        <a href="de-on-tap.html">Đề ôn tập</a> |
-        <a href="loi-sai.html">Lỗi sai &amp; Hỏi đáp</a>
-      </nav>
-      <hr />
-    </header>
+        <nav class="main-nav" aria-label="Menu chính">
+          <a class="nav-link" href="index.html">Trang chủ</a>
+          <a class="nav-link" href="de-cuong.html">Đề cương</a>
+          <a class="nav-link active" href="dang-bai.html" aria-current="page">Dạng bài</a>
+          <a class="nav-link" href="de-on-tap.html">Đề ôn tập</a>
+          <a class="nav-link" href="loi-sai.html">Lỗi sai &amp; Hỏi đáp</a>
+        </nav>
+      </header>
 
-    <!-- PHẦN NỘI DUNG CHÍNH (<main>) -->
-    <main>
-      <section>
-        <h2>Chi tiết dạng bài Toán - Lý - Hóa (Tổ hợp A00)</h2>
-        <p>
-          Bảng gồm 3 cột: Tên dạng bài, Phương pháp giải nhanh và Ví dụ minh họa.
-        </p>
+      <main>
+        <section class="section-block table-section">
+          <h2 class="section-heading">Chi tiết dạng bài Toán - Lý - Hóa (Tổ hợp A00)</h2>
+          <p class="section-lead">
+            Bảng gồm 3 cột: Tên dạng bài, Phương pháp giải nhanh và Ví dụ minh họa. Có thể lọc
+            nhanh theo từng môn học bên dưới.
+          </p>
 
-        <!-- Bảng dữ liệu HTML5 chuẩn với thuộc tính border/cellpadding hiển thị rõ không cần CSS -->
-        <table border="1" cellpadding="8" cellspacing="0">
-          <thead>
-            <tr>
-              <th>Tên dạng bài</th>
-              <th>Phương pháp giải nhanh</th>
-              <th>Ví dụ minh họa</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Toán: Tìm GTLN - GTNN trên đoạn [a; b]</strong></td>
-              <td>
-                Tính f'(x), tìm nghiệm x<sub>i</sub> thuộc (a; b). So sánh trực tiếp f(a), f(b) và
-                f(x<sub>i</sub>).
-              </td>
-              <td>
-                Tìm GTLN của y = x<sup>3</sup> - 3x + 1 trên [0; 2].<br />
-                y' = 3x<sup>2</sup> - 3 = 0 &rArr; x = 1. Tính y(0)=1, y(1)=-1, y(2)=3 &rArr;
-                <strong>GTLN = 3</strong>.
-              </td>
-            </tr>
+          <div class="filter-bar">
+            <div class="filter-buttons" role="group" aria-label="Lọc dạng bài theo môn">
+              <button type="button" class="filter-btn active" data-filter="all">Tất cả (6)</button>
+              <button type="button" class="filter-btn" data-filter="toan">Toán học (2)</button>
+              <button type="button" class="filter-btn" data-filter="ly">Vật lí (2)</button>
+              <button type="button" class="filter-btn" data-filter="hoa">Hóa học (2)</button>
+            </div>
+            <span class="table-meta" id="bo-dem-dang-bai">Đang hiển thị: 6 dạng bài</span>
+          </div>
 
-            <tr>
-              <td><strong>Toán: Khoảng cách điểm đến mặt phẳng</strong></td>
-              <td>
-                Thay tọa độ M(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) vào phương trình (P): Ax +
-                By + Cz + D = 0, chia cho &radic;(A<sup>2</sup> + B<sup>2</sup> + C<sup>2</sup>).
-              </td>
-              <td>
-                Từ M(1; 2; -1) đến (P): 2x - 2y + z + 5 = 0.<br />
-                d = |2 - 4 - 1 + 5| / &radic;(4 + 4 + 1) = <strong>2/3</strong>.
-              </td>
-            </tr>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên dạng bài</th>
+                  <th>Phương pháp giải nhanh</th>
+                  <th>Ví dụ minh họa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-subject="toan">
+                  <td>
+                    <span class="subject-chip chip-math">Toán học</span><br />
+                    <strong>Tìm GTLN - GTNN trên đoạn [a; b]</strong>
+                  </td>
+                  <td>
+                    Tính <span class="formula-code">f'(x)</span>, tìm nghiệm x<sub>i</sub> thuộc
+                    (a; b). So sánh trực tiếp f(a), f(b) và f(x<sub>i</sub>).
+                  </td>
+                  <td>
+                    Tìm GTLN của y = x<sup>3</sup> - 3x + 1 trên [0; 2].<br />
+                    y' = 3x<sup>2</sup> - 3 = 0 &rArr; x = 1. Tính y(0) = 1, y(1) = -1, y(2) = 3
+                    &rArr; <strong>GTLN = 3</strong>.
+                  </td>
+                </tr>
 
-            <tr>
-              <td><strong>Vật lí: Định luật I nhiệt động lực học</strong></td>
-              <td>
-                Dùng công thức &Delta;U = A + Q. Chú ý: nhận nhiệt Q &gt; 0, nhận công A &gt; 0,
-                thực hiện công A &lt; 0.
-              </td>
-              <td>
-                Truyền nhiệt lượng 150 J, khí thực hiện công 60 J.<br />
-                &Delta;U = 150 + (-60) = <strong>90 J</strong>.
-              </td>
-            </tr>
+                <tr data-subject="toan">
+                  <td>
+                    <span class="subject-chip chip-math">Toán học</span><br />
+                    <strong>Khoảng cách điểm đến mặt phẳng</strong>
+                  </td>
+                  <td>
+                    Thay tọa độ M(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) vào phương trình
+                    (P): Ax + By + Cz + D = 0, chia cho &radic;(A<sup>2</sup> + B<sup>2</sup> +
+                    C<sup>2</sup>).
+                  </td>
+                  <td>
+                    Từ M(1; 2; -1) đến (P): 2x - 2y + z + 5 = 0.<br />
+                    d = |2 - 4 - 1 + 5| / &radic;(4 + 4 + 1) = <strong>2/3</strong>.
+                  </td>
+                </tr>
 
-            <tr>
-              <td><strong>Vật lí: Bài toán phóng xạ hạt nhân</strong></td>
-              <td>
-                Số hạt còn lại: N = N<sub>0</sub> &middot; 2<sup>-t/T</sup> (đổi t và T về cùng đơn
-                vị thời gian).
-              </td>
-              <td>
-                Ban đầu có 16 g, chu kì T = 2 ngày. Sau t = 6 ngày còn:<br />
-                m = 16 &middot; 2<sup>-6/2</sup> = 16 / 8 = <strong>2 g</strong>.
-              </td>
-            </tr>
+                <tr data-subject="ly">
+                  <td>
+                    <span class="subject-chip chip-physics">Vật lí</span><br />
+                    <strong>Định luật I nhiệt động lực học</strong>
+                  </td>
+                  <td>
+                    Dùng công thức <span class="formula-code">&Delta;U = A + Q</span>. Chú ý: nhận
+                    nhiệt Q &gt; 0, nhận công A &gt; 0, thực hiện công A &lt; 0.
+                  </td>
+                  <td>
+                    Truyền nhiệt lượng 150 J, khí thực hiện công 60 J.<br />
+                    &Delta;U = 150 + (-60) = <strong>90 J</strong>.
+                  </td>
+                </tr>
 
-            <tr>
-              <td><strong>Hóa học: Thủy phân ester đơn chức</strong></td>
-              <td>
-                Bảo toàn khối lượng: m<sub>ester</sub> + m<sub>NaOH</sub> = m<sub>muối</sub> +
-                m<sub>ancol</sub>.
-              </td>
-              <td>
-               
-  <strong>Ví dụ minh họa:</strong> Cho 8,8 g CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> (0,1 mol)
-  tác dụng vừa đủ với dung dịch NaOH (0,1 mol):
-</p>
+                <tr data-subject="ly">
+                  <td>
+                    <span class="subject-chip chip-physics">Vật lí</span><br />
+                    <strong>Bài toán phóng xạ hạt nhân</strong>
+                  </td>
+                  <td>
+                    Số hạt còn lại:
+                    <span class="formula-code">N = N<sub>0</sub> &middot; 2<sup>-t/T</sup></span>
+                    (đổi t và T về cùng đơn vị thời gian).
+                  </td>
+                  <td>
+                    Ban đầu có 16 g, chu kì T = 2 ngày. Sau t = 6 ngày còn:<br />
+                    m = 16 &middot; 2<sup>-6/2</sup> = 16 / 8 = <strong>2 g</strong>.
+                  </td>
+                </tr>
 
-<ul>
-  <li>Khối lượng NaOH phản ứng: m<sub>NaOH</sub> = 0,1 &times; 40 = 4,0 g.</li>
-  <li>Khối lượng muối tạo thành: m<sub>CH<sub>3</sub>COONa</sub> = 0,1 &times; 82 = 8,2 g.</li>
-  <li>
-    Áp dụng bảo toàn khối lượng, khối lượng ancol C<sub>2</sub>H<sub>5</sub>OH thu được là:<br />
-    m<sub>ancol</sub> = m<sub>este</sub> + m<sub>NaOH</sub> &minus; m<sub>muối</sub> = 8,8 + 4,0
-    &minus; 8,2 = 4,6 g. 
-  </li>
-</ul>
-              </td>
-            </tr>
+                <tr data-subject="hoa">
+                  <td>
+                    <span class="subject-chip chip-chem">Hóa học</span><br />
+                    <strong>Thủy phân ester đơn chức</strong>
+                  </td>
+                  <td>
+                    Bảo toàn khối lượng:<br />
+                    <span class="formula-code">
+                      m<sub>ester</sub> + m<sub>NaOH</sub> = m<sub>muối</sub> + m<sub>ancol</sub>
+                    </span>
+                  </td>
+                  <td>
+                    <strong>Ví dụ minh họa:</strong> Cho 8,8 g
+                    CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> (0,1 mol) tác dụng vừa đủ với dung
+                    dịch NaOH (0,1 mol):
+                    <ul class="example-list">
+                      <li>Khối lượng NaOH phản ứng: m<sub>NaOH</sub> = 0,1 &times; 40 = 4,0 g.</li>
+                      <li>
+                        Khối lượng muối tạo thành: m<sub>CH<sub>3</sub>COONa</sub> = 0,1 &times; 82
+                        = 8,2 g.
+                      </li>
+                      <li>
+                        Áp dụng bảo toàn khối lượng, khối lượng ancol C<sub>2</sub>H<sub>5</sub>OH
+                        thu được là:<br />
+                        m<sub>ancol</sub> = m<sub>ester</sub> + m<sub>NaOH</sub> &minus;
+                        m<sub>muối</sub> = 8,8 + 4,0 &minus; 8,2 = <strong>4,6 g</strong>.
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
 
-            <tr>
-              <td><strong>Hóa học: Điện phân dung dịch CuSO<sub>4</sub></strong></td>
-              <td>
-                Tính số mol electron trao đổi: n<sub>e</sub> = (I &middot; t) / 96500, so sánh với
-                2 &middot; n(Cu<sup>2+</sup>).
-              </td>
-              <td>
-                Điện phân với I = 5 A trong 1930 s.<br />
-                n<sub>e</sub> = (5 &times; 1930) / 96500 = 0,1 mol &rArr; m(Cu) =
-                <strong>3,2 g</strong>.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </main>
+                <tr data-subject="hoa">
+                  <td>
+                    <span class="subject-chip chip-chem">Hóa học</span><br />
+                    <strong>Điện phân dung dịch CuSO<sub>4</sub></strong>
+                  </td>
+                  <td>
+                    Tính số mol electron trao đổi:
+                    <span class="formula-code">n<sub>e</sub> = (I &middot; t) / 96500</span>, so
+                    sánh với 2 &middot; n(Cu<sup>2+</sup>).
+                  </td>
+                  <td>
+                    Điện phân với I = 5 A trong 1930 s.<br />
+                    n<sub>e</sub> = (5 &times; 1930) / 96500 = 0,1 mol &rArr; m(Cu) =
+                    <strong>3,2 g</strong>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-    <!-- PHẦN CHÂN TRANG (<footer>) -->
-    <footer>
-      <hr />
-      <p>Góc Ôn Luyện A00</p>
-    </footer>
+        <section class="section-block tips-banner">
+          <h2 class="section-heading">Nhắc nhanh trước khi bấm máy</h2>
+          <div class="tips-grid">
+            <div class="tip-item">
+              <strong>Toán Oxyz</strong>
+              Kiểm tra kỹ dấu trừ trong công thức khoảng cách và vectơ pháp tuyến của mặt phẳng.
+            </div>
+            <div class="tip-item">
+              <strong>Vật lí nhiệt &amp; Hạt nhân</strong>
+              Đổi thời gian t về giây khi tính nhiệt lượng Q = P&middot;t và cùng đơn vị với chu kì
+              bán rã T.
+            </div>
+            <div class="tip-item">
+              <strong>Hóa điện phân</strong>
+              Luôn kiểm tra xem Cu<sup>2+</sup> đã bị điện phân hết hay chưa trước khi tính khối
+              lượng kim loại bám ở cathode.
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <img
+              src="astro-logo.png"
+              alt="Astro Club"
+              width="30"
+              height="30"
+              class="footer-mini-logo"
+              onerror="this.style.display='none';"
+            />
+            <span>Góc Ôn Luyện A00 • Astro High School IT Club</span>
+          </div>
+          <nav class="footer-links" aria-label="Liên kết nhanh chân trang">
+            <a href="index.html">Trang chủ</a>
+            <a href="de-cuong.html">Đề cương</a>
+            <a href="dang-bai.html">Dạng bài</a>
+            <a href="de-on-tap.html">Đề ôn tập</a>
+            <a href="loi-sai.html">Lỗi sai &amp; Hỏi đáp</a>
+          </nav>
+          <p class="footer-note">Luyện kỹ từng dạng bài để tăng tốc độ xử lý đề.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var cacNutLoc = document.querySelectorAll('.filter-btn');
+        var cacDong = document.querySelectorAll('tbody tr[data-subject]');
+        var boDem = document.getElementById('bo-dem-dang-bai');
+
+        for (var i = 0; i < cacNutLoc.length; i++) {
+          cacNutLoc[i].addEventListener('click', function () {
+            var mon = this.getAttribute('data-filter');
+            for (var j = 0; j < cacNutLoc.length; j++) cacNutLoc[j].classList.remove('active');
+            this.classList.add('active');
+
+            var dem = 0;
+            for (var k = 0; k < cacDong.length; k++) {
+              var hopLe = mon === 'all' || cacDong[k].getAttribute('data-subject') === mon;
+              cacDong[k].hidden = !hopLe;
+              if (hopLe) dem++;
+            }
+            if (boDem) boDem.textContent = 'Đang hiển thị: ' + dem + ' dạng bài';
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
